@@ -107,15 +107,18 @@ PAGES = {
     "experience": {"fr": "/experiences/", "en": "/en/experience/"},
     "involvement": {"fr": "/engagements/", "en": "/en/involvement/"},
     "projects": {"fr": "/projets/", "en": "/en/projects/"},
+    "cursus": {"fr": "/cursus-42/", "en": "/en/42-curriculum/"},
     "skills": {"fr": "/competences/", "en": "/en/skills/"},
     "about": {"fr": "/a-propos/", "en": "/en/about/"},
     "contact": {"fr": "/contact/", "en": "/en/contact/"},
 }
+NAV_HIDDEN = {"cursus"}
 NAV_LABELS = {
     "home": {"fr": "Accueil", "en": "Home"},
     "experience": {"fr": "Expériences", "en": "Experience"},
     "involvement": {"fr": "Engagements", "en": "Involvement"},
     "projects": {"fr": "Projets", "en": "Projects"},
+    "cursus": {"fr": "Cursus 42", "en": "42 curriculum"},
     "skills": {"fr": "Compétences", "en": "Skills"},
     "about": {"fr": "À propos", "en": "About"},
     "contact": {"fr": "Contact", "en": "Contact"},
@@ -144,6 +147,12 @@ META = {
                   "en": "Technical projects — Transcendence, Webserv, Inception | Arthinez"},
         "desc": {"fr": "Projets de Tolotra Anthony : authentification Keycloak, plateforme web TypeScript, serveur HTTP en C++, infrastructure Docker et hackathons à 42 Antananarivo.",
                  "en": "Projects by Tolotra Anthony: Keycloak authentication, TypeScript web platform, C++ HTTP server, Docker infrastructure and hackathons at 42 Antananarivo."},
+    },
+    "cursus": {
+        "title": {"fr": "Cursus 42 Antananarivo — Webserv, Inception, Transcendence | Arthinez",
+                  "en": "42 Antananarivo curriculum — Webserv, Inception, Transcendence | Arthinez"},
+        "desc": {"fr": "Le parcours de Tolotra Anthony (Arthinez) à 42 Antananarivo : Tronc Commun, puis les projets Webserv, Inception et Transcendence expliqués un par un.",
+                 "en": "Tolotra Anthony (Arthinez) at 42 Antananarivo: the Common Core, then the Webserv, Inception and Transcendence projects explained one by one."},
     },
     "skills": {
         "title": {"fr": "Compétences — TypeScript, Docker, Keycloak, C/C++ | Arthinez",
@@ -339,7 +348,7 @@ def header(lang, page):
     switch_to = url(page if page in PAGES else "home", other)
     links = "".join(
         f'<li><a class="nav__link" href="{url(k, lang)}"{' aria-current="page"' if k == page else ""}>'
-        f'{e(NAV_LABELS[k], lang)}</a></li>' for k in PAGES)
+        f'{e(NAV_LABELS[k], lang)}</a></li>' for k in PAGES if k not in NAV_HIDDEN)
     return f'''<a class="skip-link" href="#main">{UI[lang]["skip"]}</a>
 <header class="site-header">
   <div class="container site-header__inner">
@@ -395,8 +404,15 @@ ORG_IDS = {"Hango": "hango", "Yas Madagascar": "yas-madagascar", "42 Antananariv
            "AXIAN University": "axian-university", BDE_NAME: "bde-42-antananarivo"}
 
 
+ORG_URLS = {"Hango": "https://hango.ch/", "42 Antananarivo": C.SCHOOL_URL}
+
+
 def org_ld(name, kind="Organization", **props):
     node = {"@type": kind, "name": name, **props}
+    if name in ORG_URLS:
+        node.setdefault("url", ORG_URLS[name])
+    if name == "42 Antananarivo":
+        node["parentOrganization"] = {"@type": "Organization", "name": "42", "url": C.NETWORK_URL}
     if name in ORG_IDS:
         node["@id"] = abs_url(f"/#org-{ORG_IDS[name]}")
     return node
@@ -595,7 +611,7 @@ def home(lang):
     </div>
     <div class="split__text">
       {section_head("Mon parcours" if fr else "My journey", "Du code bas niveau aux applications web" if fr else "From low-level code to web applications", hid="journey-title")}
-      <p>{"Entré à 42 Antananarivo en février 2024, j’ai appris à résoudre des problèmes complexes par la pratique et le travail en équipe : C, C++, Linux, puis développement web et infrastructure. En 2026, j’ai développé l’interface web de la plateforme d’événements Hango, effectué un stage d’intégration chez Yas Madagascar autour de Keycloak, puis rejoint Hango comme développeur junior." if fr else "I joined 42 Antananarivo in February 2024 and learned to solve complex problems through practice and teamwork: C, C++, Linux, then web development and infrastructure. In 2026 I built the web interface of Hango’s events platform, completed an integration internship at Yas Madagascar around Keycloak, then joined Hango as a junior developer."}</p>
+      <p>{f"Entré à <a class=\"text-link\" href=\"{url('cursus', lang)}\">42 Antananarivo</a> en février 2024, j’ai appris à résoudre des problèmes complexes par la pratique et le travail en équipe : C, C++, Linux, puis développement web et infrastructure. En 2026, j’ai développé l’interface web de la plateforme d’événements Hango, effectué un stage d’intégration chez Yas Madagascar autour de Keycloak, puis rejoint Hango comme développeur junior." if fr else f"I joined <a class=\"text-link\" href=\"{url('cursus', lang)}\">42 Antananarivo</a> in February 2024 and learned to solve complex problems through practice and teamwork: C, C++, Linux, then web development and infrastructure. In 2026 I built the web interface of Hango’s events platform, completed an integration internship at Yas Madagascar around Keycloak, then joined Hango as a junior developer."}</p>
       <p>{"En parallèle, je m’engage au BDE de mon école et j’anime des formations au numérique." if fr else "Alongside this, I’m involved in my school’s Student Council and I deliver digital skills training."}</p>
       <div class="btn-row">
         <a class="btn btn--primary" href="{url("experience", lang)}">{"Mes expériences" if fr else "My experience"}{icon("arrow-right")}</a>
@@ -647,7 +663,9 @@ def experience_page(lang):
     s_card = timeline_card(lang, anchor="42-antananarivo", org="42 Antananarivo", kind=school[0]["type"],
                            when=span(first, None, lang) + " · Antananarivo",
                            media=picture(ABOUT_PHOTO, lang, "xp-card__img", sizes="(min-width: 960px) 380px, 100vw"),
-                           roles=s_roles, tag_items=school[1]["tech"])
+                           roles=s_roles, tag_items=school[1]["tech"],
+                           extra=f'<p><a class="link-arrow" href="{url("cursus", lang)}">'
+                                 f'{"Mes projets du cursus 42, un par un" if fr else "My 42 projects, one by one"}{icon("arrow-right")}</a></p>')
     body = page_hero(lang, "experience", "Parcours professionnel" if fr else "Career",
                      "Expériences professionnelles" if fr else "Professional experience",
                      "Emplois, stage et cursus à 42 Antananarivo, du plus récent au plus ancien." if fr else
@@ -758,8 +776,8 @@ def projects_page(lang):
     cards = "".join(project_card(p, lang) for p in C.PROJECTS)
     body = page_hero(lang, "projects", "Réalisations" if fr else "Work",
                      "Projets techniques" if fr else "Technical projects",
-                     "Projets menés en entreprise, dans le cursus 42 et en hackathon." if fr else
-                     "Projects built at work, in the 42 curriculum and at hackathons.")
+                     f'Projets menés en entreprise, dans le <a class="text-link" href="{url("cursus", lang)}">cursus 42</a> et en hackathon.' if fr else
+                     f'Projects built at work, in the <a class="text-link" href="{url("cursus", lang)}">42 curriculum</a> and at hackathons.')
     body += f'''<section class="section section--tight" aria-labelledby="projects-list-title">
   <div class="container">
     <h2 class="visually-hidden" id="projects-list-title">{"Liste des projets" if fr else "Project list"}</h2>
@@ -791,6 +809,59 @@ def used_in(group, lang):
     return f'<p class="skill-group__used">{"Mis en pratique dans : " if lang == "fr" else "Put into practice in: "}{links}</p>'
 
 
+def cursus_page(lang):
+    fr = lang == "fr"
+    school = (f'<a class="text-link" href="{C.SCHOOL_URL}" target="_blank" rel="noopener noreferrer">42 Antananarivo'
+              f'<span class="visually-hidden"> {UI[lang]["new_tab"]}</span></a>')
+    network = (f'<a class="text-link" href="{C.NETWORK_URL}" target="_blank" rel="noopener noreferrer">'
+               f'{"réseau 42" if fr else "42 network"}<span class="visually-hidden"> {UI[lang]["new_tab"]}</span></a>')
+    cases = ""
+    for c in C.CURSUS_PROJECTS:
+        built = "".join(f"<li>{e(b, lang)}</li>" for b in c["built"])
+        links = (ext_link(c["repo"], UI[lang]["github"], lang, ico="github")
+                 + f'<a class="link-arrow" href="{url("projects", lang)}#{c["id"]}">'
+                   f'{"Voir dans les projets" if fr else "See in projects"}{icon("arrow-right")}</a>')
+        cases += (f'<article class="case reveal-item" id="{c["id"]}">'
+                  f'<p class="card__kicker">{e(c["kicker"], lang)}</p>'
+                  f'<h3 class="case__title">{e(c["title"], lang)}</h3>'
+                  f'<p>{e(c["goal"], lang)}</p>'
+                  f'<h4 class="case__sub">{"Ce que j’ai construit" if fr else "What I built"}</h4>'
+                  f'<ul class="checklist">{built}</ul>{tags(c["stack"], lang)}'
+                  f'<div class="card__links">{links}</div></article>')
+    body = page_hero(lang, "cursus", "Formation" if fr else "Education",
+                     "Mon cursus à 42 Antananarivo" if fr else "My curriculum at 42 Antananarivo",
+                     "Ce que j’ai appris à l’école 42, et les projets qui le montrent." if fr else
+                     "What I learned at 42, and the projects that show it.")
+    if fr:
+        intro = (f"<p>{school} est le campus malgache du {network}, une formation en informatique sans cours magistraux ni professeurs : "
+                 "on y apprend par projets, évalués entre étudiants.</p>"
+                 "<p>J’y suis entré en février 2024. J’ai validé le Tronc Commun en mars 2026 — C, C++, Linux, réseau et administration système — "
+                 "avec Transcendence comme projet final, et je poursuis aujourd’hui le cursus comme Transcender.</p>"
+                 f"<p>En parallèle, j’ai été trésorier et responsable communication du Bureau des Étudiants de l’école : "
+                 f"<a class=\"text-link\" href=\"{url('involvement', lang)}\">voir mes engagements</a>.</p>")
+    else:
+        intro = (f"<p>{school} is the Malagasy campus of the {network}, a computer science programme with no lectures and no teachers: "
+                 "you learn through projects, reviewed by other students.</p>"
+                 "<p>I joined in February 2024. I completed the Common Core in March 2026 — C, C++, Linux, networking and system administration — "
+                 "with Transcendence as the final project, and I am now continuing the curriculum as a Transcender.</p>"
+                 f"<p>Alongside this, I served as treasurer and communications manager of the school’s Student Council: "
+                 f"<a class=\"text-link\" href=\"{url('involvement', lang)}\">see my involvement</a>.</p>")
+    body += f'''<section class="section section--tight" aria-labelledby="school-title">
+  <div class="container">
+    {section_head("L’école" if fr else "The school", "42 Antananarivo, en bref" if fr else "42 Antananarivo in short", hid="school-title")}
+    <div class="prose">{intro}</div>
+    <p><a class="link-arrow" href="{url("experience", lang)}#42-antananarivo">{"Les étapes de mon cursus" if fr else "The stages of my curriculum"}{icon("arrow-right")}</a></p>
+  </div>
+</section>
+<section class="section section--tight" aria-labelledby="cases-title">
+  <div class="container">
+    {section_head("Projets" if fr else "Projects", "Mes projets du cursus 42" if fr else "My 42 curriculum projects", "Trois projets du Tronc Commun, avec leur code source." if fr else "Three Common Core projects, with their source code.", hid="cases-title")}
+    <div class="case-list">{cases}</div>
+  </div>
+</section>'''
+    return body + cta_band(lang), [org_ld("42 Antananarivo", "EducationalOrganization")]
+
+
 def skills_page(lang):
     fr = lang == "fr"
     logos = "".join(f'<li><img src="/assets/img/logo-{k}.webp" width="56" height="56" alt="" loading="lazy"><span>{n}</span></li>'
@@ -820,10 +891,17 @@ def skills_page(lang):
     return body + cta_band(lang), []
 
 
+def org_link(name, lang):
+    if name not in ORG_URLS:
+        return name
+    return (f'<a class="text-link" href="{ORG_URLS[name]}" target="_blank" rel="noopener noreferrer">{name}'
+            f'<span class="visually-hidden"> {UI[lang]["new_tab"]}</span></a>')
+
+
 def about_page(lang):
     fr = lang == "fr"
     edu = "".join(
-        f'<li class="edu reveal-item"><span class="edu__icon">{icon("cap")}</span><div><h3>{ed["org"]}</h3>'
+        f'<li class="edu reveal-item"><span class="edu__icon">{icon("cap")}</span><div><h3>{org_link(ed["org"], lang)}</h3>'
         f'<p>{e(ed["title"], lang)}</p><p class="muted">{e(ed["period"], lang)}</p></div></li>' for ed in C.EDUCATION)
     interests = "".join(
         f'<li class="service reveal-item"><span class="service__icon service__icon--c{i + 1}">{icon(it["icon"])}</span>'
@@ -920,6 +998,7 @@ def not_found():
 
 BUILDERS = {
     "experience": experience_page, "involvement": involvement_page, "projects": projects_page,
+    "cursus": cursus_page,
     "skills": skills_page, "about": about_page, "contact": contact_page,
 }
 

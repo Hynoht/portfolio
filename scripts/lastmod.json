@@ -1,58 +1,66 @@
 {
   "/": {
     "date": "2026-11-27",
-    "hash": "83141353cfd90c4f821f0bc9b4cd531aff47ad88"
+    "hash": "1d535aa72f29427c284a0d64ff1ac38eaf34008e"
   },
   "/a-propos/": {
     "date": "2026-11-27",
-    "hash": "a4f73e6859498dfcca6e935399a54864d42f014f"
+    "hash": "5f68adce424d7cc21c676fd7fd5b2ce9af567979"
   },
   "/competences/": {
     "date": "2026-11-27",
-    "hash": "3585d55147c9f1c1a96bc2c637da01de6a080351"
+    "hash": "3be0ffb5c715ec1eefe23ed4cc07a70a182772e0"
   },
   "/contact/": {
     "date": "2026-11-27",
-    "hash": "9151f90a1275ff6caa9b25c5260706ffc9b26db9"
+    "hash": "90838f8ecda280f549704537ab24f3b171250492"
+  },
+  "/cursus-42/": {
+    "date": "2026-11-27",
+    "hash": "056e0309bde0e6ab28b3e29ff925bac246b1ada7"
   },
   "/en/": {
     "date": "2026-11-27",
-    "hash": "e1d0d715384481a8a0d1a282f50c2a6d5161c75f"
+    "hash": "6f50b2dfbc749e820db41efc3de89c6d1d3783b9"
+  },
+  "/en/42-curriculum/": {
+    "date": "2026-11-27",
+    "hash": "c72630e0e421a7fb6ca5a027be1f7476d945c38e"
   },
   "/en/about/": {
     "date": "2026-11-27",
-    "hash": "f966cfb9655f1f35391170075d55a222212c94d9"
+    "hash": "2f9787d7837f5a0f3329dc743dc12256adf24ab1"
   },
   "/en/contact/": {
     "date": "2026-11-27",
-    "hash": "5d0f9c975694517fa5a6e0d2ce4703ef1d9e4e62"
+    "hash": "9315b2b1179cad02385d917504969981a5a3693a"
   },
   "/en/experience/": {
     "date": "2026-11-27",
-    "hash": "e5338a2802ecc73b0192cf60f048c1a39375a6a9"
+    "hash": "89c8f4b1fa373de009753b0edc6392e6dada9c88"
   },
   "/en/involvement/": {
     "date": "2026-11-27",
-    "hash": "b24165a309ae8768dbf2cf901188100ad6fef09d"
+    "hash": "b89ed1fae4513aebf3b9fb07c13ac50a014473d9"
   },
   "/en/projects/": {
     "date": "2026-11-27",
-    "hash": "c0270691e06716a0b59f9cb9ae67558f8451cf2e"
+    "hash": "8cd345a7615e099b1bb86118061be158e1142019"
   },
   "/en/skills/": {
     "date": "2026-11-27",
-    "hash": "f9af2f4ac2f011ca941ae234aa8d266bbd9a8d8a"
+    "hash": "8090a63de9ed5f581c5ffba7cf1a1ea8363f619a"
   },
   "/engagements/": {
     "date": "2026-11-27",
-    "hash": "6d6f6731386050ed4f5e427c12544a8c891dbdd5"
+    "hash": "cdd1eb94f2809f4e5e5d8bb23f5ea798352c2ba8"
   },
   "/experiences/": {
     "date": "2026-11-27",
-    "hash": "93c285deed515d2fee3a67e8fe78155a6fe9fdfc"
+    "hash": "d653b6f776e2e04dee62681870319cf0affff330"
   },
   "/projets/": {
     "date": "2026-11-27",
-    "hash": "5ec568485fb57e62223d0b357dc69a9989e976f0"
+    "hash": "190b6ffa2b0b64163b81357a9dec0644e43b79da"
   }
 }

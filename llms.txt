@@ -53,6 +53,8 @@
 - [Engagements](https://arthinez.netlify.app/engagements/): French page
 - [Projects](https://arthinez.netlify.app/en/projects/): English page
 - [Projets](https://arthinez.netlify.app/projets/): French page
+- [42 curriculum](https://arthinez.netlify.app/en/42-curriculum/): English page
+- [Cursus 42](https://arthinez.netlify.app/cursus-42/): French page
 - [Skills](https://arthinez.netlify.app/en/skills/): English page
 - [Compétences](https://arthinez.netlify.app/competences/): French page
 - [About](https://arthinez.netlify.app/en/about/): English page

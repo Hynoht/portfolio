@@ -451,3 +451,80 @@ INTERESTS = [
      "text": {"fr": "Allier compétences techniques et pensée analytique pour tirer des enseignements des données.",
               "en": "Combining technical skills and analytical thinking to extract insights from data."}},
 ]
+
+
+SCHOOL_URL = "https://42antananarivo.mg/"
+NETWORK_URL = "https://42.fr/"
+
+# Page « Cursus 42 » : une fiche par projet, rédigée à partir du code des dépôts.
+CURSUS_PROJECTS = [
+    {
+        "id": "webserv",
+        "title": "Webserv",
+        "kicker": {"fr": "Réseau · C++98 · projet en binôme", "en": "Networking · C++98 · pair project"},
+        "goal": {
+            "fr": "Écrire son propre serveur HTTP/1.1 en C++98, sans bibliothèque externe, capable de servir un vrai site dans un navigateur.",
+            "en": "Write an HTTP/1.1 server in C++98 with no external library, able to serve a real website to a browser.",
+        },
+        "built": [
+            {"fr": "Fichier de configuration inspiré de NGINX : plusieurs serveurs et ports, blocs location, méthodes autorisées, autoindex, pages d'erreur, taille maximale du corps et redirections.",
+             "en": "NGINX-style configuration file: several servers and ports, location blocks, allowed methods, autoindex, error pages, maximum body size and redirects."},
+            {"fr": "Parseur de configuration avec validation des directives et gestion des erreurs, accompagné de fichiers de configuration de test.",
+             "en": "Configuration parser with directive validation and error handling, shipped with test configuration files."},
+            {"fr": "Méthodes GET, POST et DELETE, envoi de fichiers en multipart/form-data et corps de requête en transfert « chunked ».",
+             "en": "GET, POST and DELETE methods, multipart/form-data file uploads and chunked request bodies."},
+            {"fr": "Exécution de scripts CGI (PHP) dans un processus séparé, avec fork et execve.",
+             "en": "CGI script execution (PHP) in a separate process, using fork and execve."},
+            {"fr": "Une seule boucle poll() pour suivre tous les clients connectés en même temps.",
+             "en": "A single poll() loop to follow every connected client at the same time."},
+        ],
+        "stack": ["C++98", "HTTP/1.1", "Sockets", "poll()", "CGI"],
+        "repo": "https://github.com/Hynoht/webserv",
+    },
+    {
+        "id": "inception",
+        "title": "Inception",
+        "kicker": {"fr": "Administration système · Docker", "en": "System administration · Docker"},
+        "goal": {
+            "fr": "Monter une petite infrastructure web complète avec Docker Compose, en construisant soi-même chaque image au lieu d'utiliser des images de service toutes faites.",
+            "en": "Build a small but complete web infrastructure with Docker Compose, writing every image yourself instead of pulling ready-made service images.",
+        },
+        "built": [
+            {"fr": "NGINX comme unique point d'entrée, en HTTPS seulement (TLS 1.2, port 443).",
+             "en": "NGINX as the single entry point, HTTPS only (TLS 1.2, port 443)."},
+            {"fr": "WordPress avec PHP-FPM et MariaDB, chacun dans son conteneur, installés et configurés par script avec WP-CLI.",
+             "en": "WordPress with PHP-FPM and MariaDB, each in its own container, installed and configured by script with WP-CLI."},
+            {"fr": "Toutes les images construites à partir de Debian Bullseye avec mes propres Dockerfile.",
+             "en": "Every image built from Debian Bullseye with my own Dockerfiles."},
+            {"fr": "Mots de passe transmis par Docker secrets, données conservées dans des volumes, réseau bridge dédié.",
+             "en": "Passwords passed through Docker secrets, data kept in volumes, a dedicated bridge network."},
+            {"fr": "Bonus : cache Redis pour WordPress, serveur FTP (vsftpd), Adminer, phpMyAdmin et un site statique.",
+             "en": "Bonus: Redis cache for WordPress, an FTP server (vsftpd), Adminer, phpMyAdmin and a static site."},
+        ],
+        "stack": ["Docker", "Docker Compose", "NGINX", "MariaDB", "WordPress", "Redis", "Debian"],
+        "repo": "https://github.com/Hynoht/inception",
+    },
+    {
+        "id": "transcendence",
+        "title": {"fr": "Transcendence — Trust Estate MG", "en": "Transcendence — Trust Estate MG"},
+        "kicker": {"fr": "Projet final du Tronc Commun · web full-stack", "en": "Common Core final project · full-stack web"},
+        "goal": {
+            "fr": "Trust Estate MG est une place de marché immobilière pensée pour Madagascar, fondée sur la « confiance progressive » : profils vérifiés, signaux de sérieux et réservation de visite.",
+            "en": "Trust Estate MG is a real estate marketplace designed for Madagascar and built on “progressive trust”: verified profiles, signals of seriousness and visit booking.",
+        },
+        "built": [
+            {"fr": "Architecture en microservices derrière une passerelle NGINX : authentification, annonces, réservations, crédits et assistant IA.",
+             "en": "Microservice architecture behind an NGINX gateway: authentication, listings, reservations, credits and an AI assistant."},
+            {"fr": "Service d'authentification en Fastify et TypeScript : inscription, connexion, jeton d'accès JWT de 15 minutes et jeton de rafraîchissement de 7 jours.",
+             "en": "Authentication service in Fastify and TypeScript: sign-up, login, a 15-minute JWT access token and a 7-day refresh token."},
+            {"fr": "Vérification de l'adresse e-mail, mot de passe oublié avec limitation de débit et connexion avec Google (OAuth).",
+             "en": "Email verification, rate-limited password reset and Google sign-in (OAuth)."},
+            {"fr": "Modèle de données Prisma et PostgreSQL : utilisateurs, rôles, score de confiance et solde de crédits.",
+             "en": "Prisma and PostgreSQL data model: users, roles, trust score and credit balance."},
+            {"fr": "Spécifications rédigées dans le dépôt : parcours acheteur et vendeur, contrats d'API et modèles de données.",
+             "en": "Specifications written in the repository: buyer and seller journeys, API contracts and data models."},
+        ],
+        "stack": ["TypeScript", "Fastify", "Prisma", "PostgreSQL", "Next.js", "NGINX", "Docker"],
+        "repo": "https://github.com/Hynoht/transcendences",
+    },
+]

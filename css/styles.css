@@ -449,6 +449,16 @@ main:focus { outline: none; }
 .skill-group .service__icon { width: 60px; height: 60px; box-shadow: var(--shadow-sm); background: var(--bg); }
 .skill-group .service__icon .icon { width: 26px; height: 26px; }
 .skill-group__title { font-size: 1.35rem; }
+.text-link { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--amber); }
+.text-link:hover { color: var(--amber-strong); }
+.prose { max-width: 70ch; margin-bottom: 18px; }
+.prose p + p { margin-top: 14px; }
+.case-list { display: grid; gap: 24px; }
+.case { display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: clamp(24px, 3vw, 36px); }
+.case__title { font-size: clamp(1.35rem, 2.4vw, 1.7rem); margin: 8px 0 12px; }
+.case__sub { font-size: 1.05rem; margin-top: 20px; }
+.case .tags { margin-top: 18px; }
+.case .card__links { margin-top: 18px; }
 .skill-group__used { margin-top: 14px; font-size: .95rem; color: var(--muted); }
 .skill-group__used a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
 

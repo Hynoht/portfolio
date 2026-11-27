@@ -12,6 +12,7 @@ Portfolio de **Tolotra Anthony RANDRIAMBOLOLONA** (Arthinez), développeur full-
 | Expériences professionnelles | `/experiences/` | `/en/experience/` |
 | Engagements associatifs | `/engagements/` | `/en/involvement/` |
 | Projets (avec filtres) | `/projets/` | `/en/projects/` |
+| Cursus 42 (hors menu, liée depuis les autres pages) | `/cursus-42/` | `/en/42-curriculum/` |
 | Compétences | `/competences/` | `/en/skills/` |
 | À propos | `/a-propos/` | `/en/about/` |
 | Contact | `/contact/` | `/en/contact/` |
@@ -29,7 +30,7 @@ Tout le contenu (expériences, engagements, projets, compétences, en FR et en E
 **`scripts/content.py`**. Ne modifiez pas les fichiers HTML générés à la main.
 
 ```bash
-python3 scripts/build_site.py   # régénère les 14 pages, 404.html, sitemap.xml et llms.txt
+python3 scripts/build_site.py   # régénère les 16 pages, 404.html, sitemap.xml et llms.txt
 python3 -m http.server 8000     # aperçu local sur http://localhost:8000
 ```
 

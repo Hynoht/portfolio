@@ -61,6 +61,20 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://arthinez.netlify.app/projets/"/>
   </url>
   <url>
+    <loc>https://arthinez.netlify.app/cursus-42/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://arthinez.netlify.app/cursus-42/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arthinez.netlify.app/en/42-curriculum/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arthinez.netlify.app/cursus-42/"/>
+  </url>
+  <url>
+    <loc>https://arthinez.netlify.app/en/42-curriculum/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://arthinez.netlify.app/cursus-42/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arthinez.netlify.app/en/42-curriculum/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arthinez.netlify.app/cursus-42/"/>
+  </url>
+  <url>
     <loc>https://arthinez.netlify.app/competences/</loc>
     <lastmod>2026-11-27</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://arthinez.netlify.app/competences/"/>
