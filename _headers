@@ -35,6 +35,12 @@
   X-Robots-Tag: noindex
   Content-Type: text/plain
 
+/variation-1-terminal.html
+  X-Robots-Tag: noindex
+
+/22b705697a6ecc280244a30ea0d536dc.jpg
+  X-Robots-Tag: noindex
+
 /llms.txt
   Content-Type: text/plain; charset=utf-8
   Cache-Control: public, max-age=86400

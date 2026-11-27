@@ -23,6 +23,7 @@ def asset_version():
 
 
 VERSION = asset_version()
+FONTS_CSS = re.sub(r"\s+", " ", (ROOT / "css/fonts.css").read_text().replace("../assets/", "/assets/")).strip()
 
 
 def t(value, lang):
@@ -41,7 +42,7 @@ MONTHS = {
 }
 UI = {
     "fr": {
-        "present": "aujourd'hui", "year": ("an", "ans"), "month": ("mois", "mois"),
+        "present": "aujourd'hui", "since": "Depuis", "year": ("an", "ans"), "month": ("mois", "mois"),
         "skip": "Aller au contenu principal", "menu": "Menu", "close": "Fermer le menu",
         "cv": "Télécharger le CV", "cv_aria": "Télécharger mon CV au format PDF",
         "nav_label": "Navigation principale", "lang_label": "Read this page in English",
@@ -51,7 +52,7 @@ UI = {
         "github": "Code source", "details": "Voir les détails",
     },
     "en": {
-        "present": "present", "year": ("yr", "yrs"), "month": ("mo", "mos"),
+        "present": "present", "since": "Since", "year": ("yr", "yrs"), "month": ("mo", "mos"),
         "skip": "Skip to main content", "menu": "Menu", "close": "Close menu",
         "cv": "Download CV", "cv_aria": "Download my CV as a PDF",
         "nav_label": "Main navigation", "lang_label": "Lire cette page en français",
@@ -89,9 +90,16 @@ def period(start, end, lang, with_duration=True):
     a = month_label(start, lang)
     b = month_label(end, lang) if end else UI[lang]["present"]
     text = a if end == start else f"{a} – {b}"
-    if with_duration:
+    if with_duration and end:
         text += f" · {duration(start, end, lang)}"
     return text
+
+
+def span(start, end, lang):
+    """Durée d'une période terminée ; « Depuis … » pour une période en cours (ne se périme pas)."""
+    if end:
+        return duration(start, end, lang)
+    return f"{UI[lang]['since']} {month_label(start, lang)}"
 
 
 PAGES = {
@@ -264,7 +272,7 @@ def page_hero(lang, page, eyebrow, title, intro):
             f'<p class="page-hero__intro">{intro}</p></div></section>')
 
 
-def role_item(title, when, summary, lang, highlights=(), note=None, link=None):
+def role_item(title, when, summary, lang, highlights=(), note=None, link=None, project=None):
     hl = ""
     if highlights:
         hl = '<ul class="checklist">' + "".join(f"<li>{e(h, lang)}</li>" for h in highlights) + "</ul>"
@@ -274,6 +282,10 @@ def role_item(title, when, summary, lang, highlights=(), note=None, link=None):
     if link:
         hl += ext_link(link, ("Voir la plateforme " if lang == "fr" else "Visit the platform ")
                        + link.removeprefix("https://"), lang, cls="link-arrow role__link")
+    if project:
+        proj = next(x for x in C.PROJECTS if x["id"] == project)
+        hl += (f'<a class="link-arrow role__link" href="{url("projects", lang)}#{project}">'
+               f'{"Voir le projet : " if lang == "fr" else "See the project: "}{e(proj["title"], lang)}{icon("arrow-right")}</a>')
     body = f"<p>{e(summary, lang)}</p>" if summary else ""
     return (f'<li class="role"><div class="role__head"><h4 class="role__title">{e(title, lang)}</h4>'
             f'<span class="role__date">{icon("calendar")}{html.escape(when)}</span></div>{body}{hl}</li>')
@@ -378,6 +390,18 @@ def footer(lang):
 </footer>'''
 
 
+BDE_NAME = "Bureau des Étudiants — 42 Antananarivo"
+ORG_IDS = {"Hango": "hango", "Yas Madagascar": "yas-madagascar", "42 Antananarivo": "42-antananarivo",
+           "AXIAN University": "axian-university", BDE_NAME: "bde-42-antananarivo"}
+
+
+def org_ld(name, kind="Organization", **props):
+    node = {"@type": kind, "name": name, **props}
+    if name in ORG_IDS:
+        node["@id"] = abs_url(f"/#org-{ORG_IDS[name]}")
+    return node
+
+
 def person_ld(lang):
     p = C.PERSON
     return {
@@ -386,25 +410,29 @@ def person_ld(lang):
         "name": p["name"],
         "givenName": "Tolotra Anthony",
         "familyName": "RANDRIAMBOLOLONA",
-        "alternateName": ["Arthinez", "Tolotra Anthony"],
+        "alternateName": ["Arthinez", "Tolotra Anthony", "Hynoht"],
         "jobTitle": t(p["headline"], lang),
         "description": t(p["tagline"], lang),
-        "image": abs_url("/assets/img/portrait-og.jpg"),
+        "image": {"@type": "ImageObject", "url": abs_url("/assets/img/portrait-og.jpg"), "width": 1200, "height": 1600},
         "url": abs_url("/"),
         "email": f"mailto:{p['email']}",
-        "worksFor": {"@type": "Organization", "name": "Hango", "url": "https://hango.ch/"},
-        "alumniOf": [{"@type": "EducationalOrganization", "name": "42 Antananarivo"},
-                     {"@type": "EducationalOrganization", "name": "AXIAN University"}],
-        "memberOf": {"@type": "Organization", "name": "Bureau des Étudiants — 42 Antananarivo"},
+        "worksFor": org_ld("Hango", url="https://hango.ch/"),
+        "alumniOf": [org_ld("42 Antananarivo", "EducationalOrganization"),
+                     org_ld("AXIAN University", "EducationalOrganization")],
+        "memberOf": org_ld(BDE_NAME),
         "address": {"@type": "PostalAddress", "addressLocality": "Antananarivo", "addressCountry": "MG"},
         "knowsLanguage": ["fr", "en", "mg"],
         "knowsAbout": sorted({t(i, "en") for g in C.SKILL_GROUPS[:3] for i in g["items"]} - C.LEARNING),
         "award": ["4th place — 42 Antananarivo internal hackathon", "Homer Simpson Award — Stupid Hackathon (best pitch)"],
         "hasCredential": {"@type": "EducationalOccupationalCredential",
                           "name": t(C.EDUCATION[1]["title"], lang),
-                          "recognizedBy": {"@type": "Organization", "name": "AXIAN University"}},
+                          "dateCreated": C.EDUCATION[1]["iso"],
+                          "recognizedBy": org_ld("AXIAN University")},
         "sameAs": list(p["social"].values()),
     }
+
+
+PAGE_TYPES = {"home": "ProfilePage", "about": "AboutPage", "contact": "ContactPage", "projects": "CollectionPage"}
 
 
 def json_ld(lang, page, extra=None):
@@ -413,15 +441,17 @@ def json_ld(lang, page, extra=None):
         {"@type": "WebSite", "@id": abs_url("/#website"), "url": abs_url("/"),
          "name": "Arthinez", "inLanguage": ["fr", "en"], "publisher": {"@id": abs_url("/#person")}},
         person_ld(lang),
-        {"@type": "ProfilePage" if page in ("home", "about") else "WebPage",
+        {"@type": PAGE_TYPES.get(page, "WebPage"),
          "@id": page_url + "#webpage", "url": page_url, "name": t(META[page]["title"], lang),
          "description": t(META[page]["desc"], lang), "inLanguage": lang,
          "isPartOf": {"@id": abs_url("/#website")}, "about": {"@id": abs_url("/#person")},
          "dateModified": DATE_PLACEHOLDER,
-         **({"mainEntity": {"@id": abs_url("/#person")}} if page in ("home", "about") else {})},
+         **({"mainEntity": {"@id": abs_url("/#person")}} if page in ("home", "about") else {}),
+         **({"mainEntity": {"@id": page_url + "#list"}} if page in ("projects", "experience") else {}),
+         **({"breadcrumb": {"@id": page_url + "#breadcrumb"}} if page != "home" else {})},
     ]
     if page != "home":
-        graph.append({"@type": "BreadcrumbList", "itemListElement": [
+        graph.append({"@type": "BreadcrumbList", "@id": page_url + "#breadcrumb", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": t(NAV_LABELS["home"], lang), "item": abs_url(url("home", lang))},
             {"@type": "ListItem", "position": 2, "name": t(NAV_LABELS[page], lang), "item": page_url}]})
     graph.extend(extra or [])
@@ -454,7 +484,7 @@ def layout(lang, page, main, extra_ld=None, robots="index, follow, max-image-pre
 <meta name="description" content="{desc}">
 <meta name="robots" content="{robots}">
 <meta name="author" content="{C.PERSON["name"]} (Arthinez)">
-<meta name="theme-color" content="#FFFFFF">
+<meta name="theme-color" content="#F9EDF0">
 <meta name="color-scheme" content="light">
 {seo_links}
 <meta property="og:type" content="{"profile" if page == "home" else "website"}">
@@ -476,9 +506,9 @@ def layout(lang, page, main, extra_ld=None, robots="index, follow, max-image-pre
 <link rel="icon" href="/image/icon-192.png" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="/image/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.webmanifest">
-<link rel="preload" href="/assets/fonts/jost-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/comfortaa-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/fonts.css?v={VERSION}">
+<style>{FONTS_CSS}</style>
 <link rel="stylesheet" href="/css/styles.css?v={VERSION}">
 <script src="/css/script.js?v={VERSION}" defer></script>
 {ld_block}
@@ -514,7 +544,7 @@ def home(lang):
   <div class="container hero__grid">
     <div class="hero__text">
       <p class="hero__hello">{"Bonjour, je suis" if fr else "Hi, I'm"}</p>
-      <h1 class="hero__name">Tolotra Anthony <span class="hero__alias">alias Arthinez</span></h1>
+      <h1 class="hero__name">Tolotra Anthony <span class="hero__surname">RANDRIAMBOLOLONA</span> <span class="hero__alias">alias Arthinez</span></h1>
       <p class="hero__role">{"" if fr else "A "}<span class="hl-green">{e(C.PERSON["headline"], lang)}</span> {"basé à" if fr else "based in"} <span class="hl-purple">Antananarivo</span></p>
       <p class="hero__lead">{"Développeur junior chez Hango et étudiant à 42 Antananarivo. Je construis des applications web en TypeScript et je m’intéresse de près au cloud, au DevOps et à la sécurité." if fr else "Junior developer at Hango and student at 42 Antananarivo. I build web applications with TypeScript and take a close interest in cloud, DevOps and security."}</p>
       <div class="hero__actions">
@@ -548,7 +578,7 @@ def home(lang):
         f'<h3 class="service__title">{e(ti, lang)}</h3><p>{e(tx, lang)}</p></li>' for i, ti, tx, c in services)
     services_sec = f'''<section class="section" aria-labelledby="services-title">
   <div class="container">
-    {section_head("Spécialités" if fr else "What I do", "Ce que je fais" if fr else "What I work on", hid="services-title", center=True)}
+    {section_head("Ce que je fais" if fr else "What I do", "Développeur full-stack à Antananarivo" if fr else "Full-stack developer in Antananarivo", hid="services-title", center=True)}
     <ul class="services">{svc_html}</ul>
     <p class="center"><a class="link-arrow" href="{url("skills", lang)}">{"Toutes mes compétences" if fr else "All my skills"}{icon("arrow-right")}</a></p>
   </div>
@@ -603,18 +633,19 @@ def experience_page(lang):
     for org in orgs:
         items = [x for x in work if x["org"] == org]
         roles = [role_item(x["title"], period(x["start"], x["end"], lang, len(items) > 1), x["summary"], lang,
-                           x["highlights"], x.get("note"), x.get("url")) for x in items]
+                           x["highlights"], x.get("note"), x.get("url"), x.get("project")) for x in items]
         first, last = items[-1], items[0]
         loc = f' · {last["location"]}' if last["location"] else ""
         when = (period(first["start"], last["end"], lang, False) if len(items) > 1
-                else duration(last["start"], last["end"], lang)) + loc
+                else span(last["start"], last["end"], lang)) + loc
         tech = list(dict.fromkeys(tg for x in items for tg in x["tech"]))
         cards += timeline_card(lang, anchor=last["id"], org=org, kind=last["type"], when=when,
                                media=placeholder("briefcase", "warm"), roles=roles, tag_items=tech)
-    s_roles = [role_item(x["title"], period(x["start"], x["end"], lang), x["summary"], lang) for x in school]
+    s_roles = [role_item(x["title"], period(x["start"], x["end"], lang), x["summary"], lang, project=x.get("project"))
+               for x in school]
     first = min(x["start"] for x in school)
     s_card = timeline_card(lang, anchor="42-antananarivo", org="42 Antananarivo", kind=school[0]["type"],
-                           when=duration(first, None, lang) + " · Antananarivo",
+                           when=span(first, None, lang) + " · Antananarivo",
                            media=picture(ABOUT_PHOTO, lang, "xp-card__img", sizes="(min-width: 960px) 380px, 100vw"),
                            roles=s_roles, tag_items=school[1]["tech"])
     body = page_hero(lang, "experience", "Parcours professionnel" if fr else "Career",
@@ -633,11 +664,13 @@ def experience_page(lang):
     <div class="xp-list">{s_card}</div>
   </div>
 </section>'''
-    ld = [{"@type": "OrganizationRole", "roleName": t(x["title"], "en"), "startDate": f"{x['start'][0]}-{x['start'][1]:02d}",
+    ld = [{"@type": "OrganizationRole", "name": f'{t(x["title"], lang)} — {x["org"]}',
+           "roleName": t(x["title"], lang), "startDate": f"{x['start'][0]}-{x['start'][1]:02d}",
            **({"endDate": f"{x['end'][0]}-{x['end'][1]:02d}"} if x["end"] else {}),
-           "worksFor" if x["group"] == "work" else "memberOf": {"@type": "Organization", "name": x["org"]}}
+           "worksFor" if x["group"] == "work" else "memberOf": org_ld(x["org"])}
           for x in C.EXPERIENCES]
-    return body + cta_band(lang), [{"@type": "ItemList", "name": t(META["experience"]["title"], lang),
+    return body + cta_band(lang), [{"@type": "ItemList", "@id": abs_url(url("experience", lang)) + "#list",
+                                     "name": t(META["experience"]["title"], lang),
                                      "itemListElement": [{"@type": "ListItem", "position": i + 1, "item": r} for i, r in enumerate(ld)]}]
 
 
@@ -703,8 +736,14 @@ def involvement_page(lang):
     <p class="callout reveal-item">{icon("award")}<span><strong>{e(cert["title"], lang)}</strong> — {cert["org"]}, {e(cert["period"], lang)}</span></p>
   </div>
 </section>'''
-    ld = [{"@type": "Event", "name": ev["title"], "location": {"@type": "Place", "name": t(ev["place"], lang)},
-           "startDate": ev["iso"], "organizer": {"@type": "Organization", "name": "Bureau des Étudiants — 42 Antananarivo"},
+    ld = [{"@type": "Event", "@id": abs_url(url("involvement", lang)) + "#" + ev["id"], "name": ev["title"],
+           "description": t(ev["summary"], lang),
+           "eventStatus": "https://schema.org/EventScheduled",
+           "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+           "location": {"@type": "Place", "name": t(ev["place"], lang),
+                        "address": {"@type": "PostalAddress", "addressCountry": "MG",
+                                    **({"addressLocality": "Antananarivo"} if "Antananarivo" in t(ev["place"], lang) else {})}},
+           "startDate": ev["iso"], "organizer": org_ld(BDE_NAME),
            **({"sponsor": [{"@type": "Organization", "name": n} for n in ev["partners"]]} if ev.get("partners") else {}),
            "image": abs_url(f'/assets/img/{ev["image"]["src"]}-{ev["image"]["sizes"][-1]}.webp')}
           for ev in C.EVENTS]
@@ -732,9 +771,24 @@ def projects_page(lang):
 </section>'''
     ld = [{"@type": "SoftwareSourceCode", "@id": abs_url(url("projects", lang)) + "#" + p["id"], "name": t(p["title"], lang),
            "description": t(p["summary"], lang), "author": {"@id": abs_url("/#person")},
-           "keywords": [t(x, lang) for x in p["tech"]], **({"codeRepository": p["links"][0][1]} if p["links"] and p["links"][0][0] == "github" else {})}
+           "keywords": [t(x, lang) for x in p["tech"]],
+           **({"programmingLanguage": p["language"]} if p.get("language") else {}),
+           **({"codeRepository": p["links"][0][1], "url": p["links"][0][1]} if p["links"] and p["links"][0][0] == "github" else {})}
           for p in C.PROJECTS if p["cat"] != "hackathon"]
-    return body + cta_band(lang), ld
+    items = {"@type": "ItemList", "@id": abs_url(url("projects", lang)) + "#list",
+             "name": "Projets techniques" if fr else "Technical projects",
+             "itemListElement": [{"@type": "ListItem", "position": i + 1, "item": {"@id": x["@id"]}} for i, x in enumerate(ld)]}
+    return body + cta_band(lang), [items] + ld
+
+
+def used_in(group, lang):
+    """Projets où les compétences du groupe ont servi (liens internes vers la page projets)."""
+    keys = {t(i, "en").split(" ")[0] for i in group["items"]}
+    hits = [p for p in C.PROJECTS if keys & {t(x, "en").split(" ")[0] for x in p["tech"]}]
+    if not hits:
+        return ""
+    links = ", ".join(f'<a href="{url("projects", lang)}#{p["id"]}">{e(p["title"], lang)}</a>' for p in hits)
+    return f'<p class="skill-group__used">{"Mis en pratique dans : " if lang == "fr" else "Put into practice in: "}{links}</p>'
 
 
 def skills_page(lang):
@@ -745,7 +799,7 @@ def skills_page(lang):
         f'<section class="skill-group reveal-item" aria-labelledby="sg-{g["id"]}"><div class="skill-group__head">'
         f'<span class="service__icon service__icon--c{i % 3 + 1}">{icon(g["icon"])}</span>'
         f'<h2 class="skill-group__title" id="sg-{g["id"]}">{e(g["title"], lang)}</h2></div>'
-        f'{tags(g["items"], lang, "chips")}</section>' for i, g in enumerate(C.SKILL_GROUPS))
+        f'{tags(g["items"], lang, "chips")}{used_in(g, lang)}</section>' for i, g in enumerate(C.SKILL_GROUPS))
     langs = "".join(f"<li>{x}</li>" for x in C.PERSON["languages"][lang])
     body = page_hero(lang, "skills", "Boîte à outils" if fr else "Toolbox",
                      "Compétences" if fr else "Skills",
@@ -847,7 +901,7 @@ def contact_page(lang):
     </div>
   </div>
 </section>'''
-    return body, [{"@type": "ContactPage", "url": abs_url(url("contact", lang))}]
+    return body, []
 
 
 def not_found():
@@ -909,8 +963,7 @@ def sitemap():
                 img = f"\n    <image:image><image:loc>{abs_url('/assets/img/portrait-og.jpg')}</image:loc></image:image>"
             rows.append(f'''  <url>
     <loc>{abs_url(url(page, lang))}</loc>
-    <lastmod>{LASTMOD.get(url(page, lang), {}).get("date", TODAY.isoformat())}</lastmod>
-    <priority>{"1.0" if page == "home" else "0.8"}</priority>{alts}{img}
+    <lastmod>{LASTMOD.get(url(page, lang), {}).get("date", TODAY.isoformat())}</lastmod>{alts}{img}
   </url>''')
     return ('<?xml version="1.0" encoding="UTF-8"?>\n'
             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"\n'
@@ -951,7 +1004,8 @@ def llms_txt():
     lines += ["", "## Projects"]
     for p in C.PROJECTS:
         tech = f" [{', '.join(t(x, L) for x in p['tech'])}]" if p["tech"] else ""
-        lines.append(f"- {t(p['title'], L)} — {t(p['context'], L)}{tech}: {t(p['summary'], L)}")
+        repo = f" Source code: {p['links'][0][1]}" if p["links"] and p["links"][0][0] == "github" else ""
+        lines.append(f"- {t(p['title'], L)} — {t(p['context'], L)}{tech}: {t(p['summary'], L)}{repo}")
     lines += ["", "## Skills"]
     for g in C.SKILL_GROUPS:
         lines.append(f"- {t(g['title'], L)}: " + ", ".join(
@@ -961,7 +1015,8 @@ def llms_txt():
         lines.append(f"- {ed['org']}: {t(ed['title'], L)} ({t(ed['period'], L)})")
     lines += ["", "## Pages"]
     for page in PAGES:
-        lines.append(f"- [{t(NAV_LABELS[page], 'en')}]({abs_url(url(page, 'en'))}) / [{t(NAV_LABELS[page], 'fr')}]({abs_url(url(page, 'fr'))})")
+        lines.append(f"- [{t(NAV_LABELS[page], 'en')}]({abs_url(url(page, 'en'))}): English page")
+        lines.append(f"- [{t(NAV_LABELS[page], 'fr')}]({abs_url(url(page, 'fr'))}): French page")
     lines += ["", "## Links",
               f"- GitHub: {C.PERSON['social']['github']}",
               f"- LinkedIn: {C.PERSON['social']['linkedin']}",

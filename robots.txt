@@ -1,6 +1,5 @@
 User-agent: *
 Allow: /
-Disallow: /blind42.sh
 
 User-agent: GPTBot
 Allow: /
@@ -14,7 +13,10 @@ Allow: /
 User-agent: ClaudeBot
 Allow: /
 
-User-agent: Claude-Web
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
 Allow: /
 
 User-agent: PerplexityBot

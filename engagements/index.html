@@ -7,7 +7,7 @@
 <meta name="description" content="Trésorier et responsable communication du BDE de 42 Antananarivo, organisation d&#x27;événements et formations numériques pour Parklife et Grandir Dignement Madagascar.">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <meta name="author" content="Tolotra Anthony RANDRIAMBOLOLONA (Arthinez)">
-<meta name="theme-color" content="#FFFFFF">
+<meta name="theme-color" content="#F9EDF0">
 <meta name="color-scheme" content="light">
 <link rel="canonical" href="https://arthinez.netlify.app/engagements/">
 <link rel="alternate" hreflang="fr" href="https://arthinez.netlify.app/engagements/">
@@ -32,11 +32,11 @@
 <link rel="icon" href="/image/icon-192.png" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="/image/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.webmanifest">
-<link rel="preload" href="/assets/fonts/jost-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/comfortaa-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/fonts.css?v=f1a92b14f6">
-<link rel="stylesheet" href="/css/styles.css?v=f1a92b14f6">
-<script src="/css/script.js?v=f1a92b14f6" defer></script>
+<style>@font-face { font-family: 'Comfortaa'; font-style: normal; font-weight: 300 700; font-display: swap; src: url('/assets/fonts/comfortaa-var.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; } @font-face { font-family: 'Inter'; font-style: normal; font-weight: 300 700; font-display: swap; src: url('/assets/fonts/inter-var.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }</style>
+<link rel="stylesheet" href="/css/styles.css?v=3168af474d">
+<script src="/css/script.js?v=3168af474d" defer></script>
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -62,31 +62,41 @@
    "familyName": "RANDRIAMBOLOLONA",
    "alternateName": [
     "Arthinez",
-    "Tolotra Anthony"
+    "Tolotra Anthony",
+    "Hynoht"
    ],
    "jobTitle": "Développeur Full-Stack",
-   "description": "Full-Stack Developer · Cloud & DevOps · 42 Antananarivo · Formateur certifié Axian University",
-   "image": "https://arthinez.netlify.app/assets/img/portrait-og.jpg",
+   "description": "Développeur full-stack · Cloud & DevOps · 42 Antananarivo · Formateur certifié AXIAN University",
+   "image": {
+    "@type": "ImageObject",
+    "url": "https://arthinez.netlify.app/assets/img/portrait-og.jpg",
+    "width": 1200,
+    "height": 1600
+   },
    "url": "https://arthinez.netlify.app/",
    "email": "mailto:dinandrianom@gmail.com",
    "worksFor": {
     "@type": "Organization",
     "name": "Hango",
-    "url": "https://hango.ch/"
+    "url": "https://hango.ch/",
+    "@id": "https://arthinez.netlify.app/#org-hango"
    },
    "alumniOf": [
     {
      "@type": "EducationalOrganization",
-     "name": "42 Antananarivo"
+     "name": "42 Antananarivo",
+     "@id": "https://arthinez.netlify.app/#org-42-antananarivo"
     },
     {
      "@type": "EducationalOrganization",
-     "name": "AXIAN University"
+     "name": "AXIAN University",
+     "@id": "https://arthinez.netlify.app/#org-axian-university"
     }
    ],
    "memberOf": {
     "@type": "Organization",
-    "name": "Bureau des Étudiants — 42 Antananarivo"
+    "name": "Bureau des Étudiants — 42 Antananarivo",
+    "@id": "https://arthinez.netlify.app/#org-bde-42-antananarivo"
    },
    "address": {
     "@type": "PostalAddress",
@@ -125,9 +135,11 @@
    "hasCredential": {
     "@type": "EducationalOccupationalCredential",
     "name": "Certification « Concevoir et animer des formations »",
+    "dateCreated": "2024-07",
     "recognizedBy": {
      "@type": "Organization",
-     "name": "AXIAN University"
+     "name": "AXIAN University",
+     "@id": "https://arthinez.netlify.app/#org-axian-university"
     }
    },
    "sameAs": [
@@ -148,10 +160,14 @@
    "about": {
     "@id": "https://arthinez.netlify.app/#person"
    },
-   "dateModified": "2026-10-14T00:00:00+03:00"
+   "dateModified": "2026-11-27T00:00:00+03:00",
+   "breadcrumb": {
+    "@id": "https://arthinez.netlify.app/engagements/#breadcrumb"
+   }
   },
   {
    "@type": "BreadcrumbList",
+   "@id": "https://arthinez.netlify.app/engagements/#breadcrumb",
    "itemListElement": [
     {
      "@type": "ListItem",
@@ -169,15 +185,25 @@
   },
   {
    "@type": "Event",
+   "@id": "https://arthinez.netlify.app/engagements/#beyond-the-game",
    "name": "Beyond the Game",
+   "description": "Journée gaming organisée par le BDE : tournois Tekken 8 et FC25, présentation de jeux créés par des étudiants de 42 et free play.",
+   "eventStatus": "https://schema.org/EventScheduled",
+   "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
    "location": {
     "@type": "Place",
-    "name": "42 Antananarivo, Galaxy Andraharo"
+    "name": "42 Antananarivo, Galaxy Andraharo",
+    "address": {
+     "@type": "PostalAddress",
+     "addressCountry": "MG",
+     "addressLocality": "Antananarivo"
+    }
    },
    "startDate": "2025-11-22",
    "organizer": {
     "@type": "Organization",
-    "name": "Bureau des Étudiants — 42 Antananarivo"
+    "name": "Bureau des Étudiants — 42 Antananarivo",
+    "@id": "https://arthinez.netlify.app/#org-bde-42-antananarivo"
    },
    "sponsor": [
     {
@@ -201,29 +227,48 @@
   },
   {
    "@type": "Event",
+   "@id": "https://arthinez.netlify.app/engagements/#bcode-mada",
    "name": "BCode Mada",
+   "description": "Tournoi de programmation organisé avec AlgoMada, accueilli par 42 Antananarivo avec le soutien officiel de Yas.",
+   "eventStatus": "https://schema.org/EventScheduled",
+   "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
    "location": {
     "@type": "Place",
-    "name": "42 Antananarivo"
+    "name": "42 Antananarivo",
+    "address": {
+     "@type": "PostalAddress",
+     "addressCountry": "MG",
+     "addressLocality": "Antananarivo"
+    }
    },
    "startDate": "2026-06-20",
    "organizer": {
     "@type": "Organization",
-    "name": "Bureau des Étudiants — 42 Antananarivo"
+    "name": "Bureau des Étudiants — 42 Antananarivo",
+    "@id": "https://arthinez.netlify.app/#org-bde-42-antananarivo"
    },
    "image": "https://arthinez.netlify.app/assets/img/bcode-mada-800.webp"
   },
   {
    "@type": "Event",
+   "@id": "https://arthinez.netlify.app/engagements/#trail-kvaa-2025",
    "name": "Trail KVAA 2025",
+   "description": "Participation au trail avec l'équipe du BDE 404.42 et aide à l'organisation : une expérience humaine faite de rencontres, de sourires et de convivialité.",
+   "eventStatus": "https://schema.org/EventScheduled",
+   "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
    "location": {
     "@type": "Place",
-    "name": "Station forestière d'Angavokely"
+    "name": "Station forestière d'Angavokely",
+    "address": {
+     "@type": "PostalAddress",
+     "addressCountry": "MG"
+    }
    },
    "startDate": "2025",
    "organizer": {
     "@type": "Organization",
-    "name": "Bureau des Étudiants — 42 Antananarivo"
+    "name": "Bureau des Étudiants — 42 Antananarivo",
+    "@id": "https://arthinez.netlify.app/#org-bde-42-antananarivo"
    },
    "image": "https://arthinez.netlify.app/assets/img/trail-kvaa-2025-480.webp"
   }

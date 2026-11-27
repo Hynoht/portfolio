@@ -7,7 +7,7 @@
 <meta name="description" content="Projets de Tolotra Anthony : authentification Keycloak, plateforme web TypeScript, serveur HTTP en C++, infrastructure Docker et hackathons à 42 Antananarivo.">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <meta name="author" content="Tolotra Anthony RANDRIAMBOLOLONA (Arthinez)">
-<meta name="theme-color" content="#FFFFFF">
+<meta name="theme-color" content="#F9EDF0">
 <meta name="color-scheme" content="light">
 <link rel="canonical" href="https://arthinez.netlify.app/projets/">
 <link rel="alternate" hreflang="fr" href="https://arthinez.netlify.app/projets/">
@@ -32,11 +32,11 @@
 <link rel="icon" href="/image/icon-192.png" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="/image/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.webmanifest">
-<link rel="preload" href="/assets/fonts/jost-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/comfortaa-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/fonts.css?v=f1a92b14f6">
-<link rel="stylesheet" href="/css/styles.css?v=f1a92b14f6">
-<script src="/css/script.js?v=f1a92b14f6" defer></script>
+<style>@font-face { font-family: 'Comfortaa'; font-style: normal; font-weight: 300 700; font-display: swap; src: url('/assets/fonts/comfortaa-var.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; } @font-face { font-family: 'Inter'; font-style: normal; font-weight: 300 700; font-display: swap; src: url('/assets/fonts/inter-var.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }</style>
+<link rel="stylesheet" href="/css/styles.css?v=3168af474d">
+<script src="/css/script.js?v=3168af474d" defer></script>
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -62,31 +62,41 @@
    "familyName": "RANDRIAMBOLOLONA",
    "alternateName": [
     "Arthinez",
-    "Tolotra Anthony"
+    "Tolotra Anthony",
+    "Hynoht"
    ],
    "jobTitle": "Développeur Full-Stack",
-   "description": "Full-Stack Developer · Cloud & DevOps · 42 Antananarivo · Formateur certifié Axian University",
-   "image": "https://arthinez.netlify.app/assets/img/portrait-og.jpg",
+   "description": "Développeur full-stack · Cloud & DevOps · 42 Antananarivo · Formateur certifié AXIAN University",
+   "image": {
+    "@type": "ImageObject",
+    "url": "https://arthinez.netlify.app/assets/img/portrait-og.jpg",
+    "width": 1200,
+    "height": 1600
+   },
    "url": "https://arthinez.netlify.app/",
    "email": "mailto:dinandrianom@gmail.com",
    "worksFor": {
     "@type": "Organization",
     "name": "Hango",
-    "url": "https://hango.ch/"
+    "url": "https://hango.ch/",
+    "@id": "https://arthinez.netlify.app/#org-hango"
    },
    "alumniOf": [
     {
      "@type": "EducationalOrganization",
-     "name": "42 Antananarivo"
+     "name": "42 Antananarivo",
+     "@id": "https://arthinez.netlify.app/#org-42-antananarivo"
     },
     {
      "@type": "EducationalOrganization",
-     "name": "AXIAN University"
+     "name": "AXIAN University",
+     "@id": "https://arthinez.netlify.app/#org-axian-university"
     }
    ],
    "memberOf": {
     "@type": "Organization",
-    "name": "Bureau des Étudiants — 42 Antananarivo"
+    "name": "Bureau des Étudiants — 42 Antananarivo",
+    "@id": "https://arthinez.netlify.app/#org-bde-42-antananarivo"
    },
    "address": {
     "@type": "PostalAddress",
@@ -125,9 +135,11 @@
    "hasCredential": {
     "@type": "EducationalOccupationalCredential",
     "name": "Certification « Concevoir et animer des formations »",
+    "dateCreated": "2024-07",
     "recognizedBy": {
      "@type": "Organization",
-     "name": "AXIAN University"
+     "name": "AXIAN University",
+     "@id": "https://arthinez.netlify.app/#org-axian-university"
     }
    },
    "sameAs": [
@@ -136,7 +148,7 @@
    ]
   },
   {
-   "@type": "WebPage",
+   "@type": "CollectionPage",
    "@id": "https://arthinez.netlify.app/projets/#webpage",
    "url": "https://arthinez.netlify.app/projets/",
    "name": "Projets techniques — Transcendence, Webserv, Inception | Arthinez",
@@ -148,10 +160,17 @@
    "about": {
     "@id": "https://arthinez.netlify.app/#person"
    },
-   "dateModified": "2026-10-14T00:00:00+03:00"
+   "dateModified": "2026-11-27T00:00:00+03:00",
+   "mainEntity": {
+    "@id": "https://arthinez.netlify.app/projets/#list"
+   },
+   "breadcrumb": {
+    "@id": "https://arthinez.netlify.app/projets/#breadcrumb"
+   }
   },
   {
    "@type": "BreadcrumbList",
+   "@id": "https://arthinez.netlify.app/projets/#breadcrumb",
    "itemListElement": [
     {
      "@type": "ListItem",
@@ -164,6 +183,48 @@
      "position": 2,
      "name": "Projets",
      "item": "https://arthinez.netlify.app/projets/"
+    }
+   ]
+  },
+  {
+   "@type": "ItemList",
+   "@id": "https://arthinez.netlify.app/projets/#list",
+   "name": "Projets techniques",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "item": {
+      "@id": "https://arthinez.netlify.app/projets/#hango-scraping"
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "item": {
+      "@id": "https://arthinez.netlify.app/projets/#keycloak-sso"
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "item": {
+      "@id": "https://arthinez.netlify.app/projets/#transcendence"
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 4,
+     "item": {
+      "@id": "https://arthinez.netlify.app/projets/#webserv"
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 5,
+     "item": {
+      "@id": "https://arthinez.netlify.app/projets/#inception"
+     }
     }
    ]
   },
@@ -207,7 +268,10 @@
     "Fastify",
     "Prisma",
     "Docker"
-   ]
+   ],
+   "programmingLanguage": "TypeScript",
+   "codeRepository": "https://github.com/Hynoht/transcendences",
+   "url": "https://github.com/Hynoht/transcendences"
   },
   {
    "@type": "SoftwareSourceCode",
@@ -221,7 +285,10 @@
     "C++",
     "HTTP/1.1",
     "Sockets"
-   ]
+   ],
+   "programmingLanguage": "C++",
+   "codeRepository": "https://github.com/Hynoht/webserv",
+   "url": "https://github.com/Hynoht/webserv"
   },
   {
    "@type": "SoftwareSourceCode",
@@ -236,7 +303,9 @@
     "Docker Compose",
     "Linux",
     "NGINX"
-   ]
+   ],
+   "codeRepository": "https://github.com/Hynoht/inception",
+   "url": "https://github.com/Hynoht/inception"
   }
  ]
 }
@@ -269,7 +338,7 @@
     <h2 class="visually-hidden" id="projects-list-title">Liste des projets</h2>
     <div class="filters" role="group" aria-label="Filtrer les projets" hidden><button type="button" class="filter" data-filter="all" aria-pressed="true">Tous</button><button type="button" class="filter" data-filter="school" aria-pressed="false">Cursus 42</button><button type="button" class="filter" data-filter="work" aria-pressed="false">Professionnel</button><button type="button" class="filter" data-filter="hackathon" aria-pressed="false">Hackathons</button></div>
     <p class="visually-hidden" aria-live="polite" data-filter-status></p>
-    <div class="card-grid" data-filter-grid><article class="card project reveal-item" id="hango-scraping" data-cat="work"><div class="card__media"><div class="media-ph media-ph--warm" aria-hidden="true"><span class="media-ph__badge"><svg class="media-ph__icon" aria-hidden="true" focusable="false"><use href="#i-database"></use></svg></span></div></div><div class="card__body"><p class="card__kicker">Hango, 2026 — en cours</p><h3 class="card__title">Scraping et enrichissement d&#x27;événements</h3><p class="card__text">Système de scraping qui extrait des données d&#x27;événements, les enrichit puis les intègre dans la base de données de Hango pour les afficher sur la plateforme.</p><ul class="tags" aria-label="Technologies et compétences"><li>Scraping</li><li>Enrichissement de données</li><li>Base de données</li></ul></div></article><article class="card project reveal-item" id="keycloak-sso" data-cat="work"><div class="card__media"><div class="media-ph media-ph--warm" aria-hidden="true"><span class="media-ph__badge"><svg class="media-ph__icon" aria-hidden="true" focusable="false"><use href="#i-shield"></use></svg></span></div></div><div class="card__body"><p class="card__kicker">Stage — Yas Madagascar, 2026</p><h3 class="card__title">Authentification centralisée Keycloak</h3><p class="card__text">Conception et déploiement d&#x27;un système d&#x27;authentification centralisée, et sécurisation d&#x27;une API dans un cluster Kubernetes.</p><ul class="tags" aria-label="Technologies et compétences"><li>Keycloak</li><li class="is-learning">Kubernetes <span class="learning">en apprentissage</span></li></ul></div></article><article class="card project reveal-item" id="transcendence" data-cat="school"><div class="card__media"><div class="media-ph media-ph--cool" aria-hidden="true"><span class="media-ph__badge"><svg class="media-ph__icon" aria-hidden="true" focusable="false"><use href="#i-code"></use></svg></span></div></div><div class="card__body"><p class="card__kicker">Projet de fin de Tronc Commun — 42</p><h3 class="card__title">Transcendence</h3><p class="card__text">Plateforme web immobilière : APIs REST sécurisées avec authentification et contrôle d&#x27;accès, gestion des utilisateurs, des réservations et d&#x27;un système de crédits. Défis : modélisation des données avec Prisma et conteneurisation complète avec Docker.</p><ul class="tags" aria-label="Technologies et compétences"><li>TypeScript</li><li>Fastify</li><li>Prisma</li><li>Docker</li></ul></div></article><article class="card project reveal-item" id="webserv" data-cat="school"><div class="card__media"><div class="media-ph media-ph--cool" aria-hidden="true"><span class="media-ph__badge"><svg class="media-ph__icon" aria-hidden="true" focusable="false"><use href="#i-server"></use></svg></span></div></div><div class="card__body"><p class="card__kicker">Cursus 42 — réseau</p><h3 class="card__title">Webserv</h3><p class="card__text">Serveur HTTP/1.1 écrit en C++ from scratch, sans bibliothèque externe : parsing du protocole, méthodes GET, POST et DELETE, clients simultanés gérés en I/O non bloquantes.</p><ul class="tags" aria-label="Technologies et compétences"><li>C++</li><li>HTTP/1.1</li><li>Sockets</li></ul></div></article><article class="card project reveal-item" id="inception" data-cat="school"><div class="card__media"><div class="media-ph media-ph--cool" aria-hidden="true"><span class="media-ph__badge"><svg class="media-ph__icon" aria-hidden="true" focusable="false"><use href="#i-box"></use></svg></span></div></div><div class="card__body"><p class="card__kicker">Cursus 42 — administration système</p><h3 class="card__title">Inception</h3><p class="card__text">Infrastructure multi-conteneurs orchestrée avec Docker Compose : chaque service tourne dans une image personnalisée écrite from scratch, sans images du Docker Hub. Défis : réseau inter-conteneurs, persistance des données et durcissement de la configuration.</p><ul class="tags" aria-label="Technologies et compétences"><li>Docker</li><li>Docker Compose</li><li>Linux</li><li>NGINX</li></ul></div></article><article class="card project reveal-item" id="hackathon-42" data-cat="hackathon"><div class="card__media"><img class="card__img" src="/assets/img/hackathon-42-1200.webp" srcset="/assets/img/hackathon-42-640.webp 640w, /assets/img/hackathon-42-1200.webp 1200w" sizes="(min-width: 960px) 360px, 100vw" width="1200" height="900" alt="L&#x27;équipe lauréate du hackathon interne de 42 Antananarivo posant devant une bannière Telma" loading="lazy" decoding="async" style="object-position:50% 50%"></div><div class="card__body"><p class="card__kicker">Compétition en équipe — 42 Antananarivo</p><h3 class="card__title">Hackathon interne 42 — 4e place</h3><p class="card__text">Prototypage rapide et travail d&#x27;équipe sous contrainte de temps, dans un environnement compétitif.</p><div class="card__links"><a class="link-arrow" href="https://hackathon42.netlify.app/" target="_blank" rel="noopener noreferrer">Voir les détails<span class="visually-hidden"> (nouvel onglet)</span><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-external"></use></svg></a></div></div></article><article class="card project reveal-item" id="stupid-hackathon" data-cat="hackathon"><div class="card__media"><div class="media-ph media-ph--warm" aria-hidden="true"><span class="media-ph__badge"><svg class="media-ph__icon" aria-hidden="true" focusable="false"><use href="#i-trophy"></use></svg></span></div></div><div class="card__body"><p class="card__kicker">Distinction</p><h3 class="card__title">Prix Homer Simpson — Stupid Hackathon</h3><p class="card__text">Récompense du meilleur pitch de projet.</p></div></article></div>
+    <div class="card-grid" data-filter-grid><article class="card project reveal-item" id="hango-scraping" data-cat="work"><div class="card__media"><div class="media-ph media-ph--warm" aria-hidden="true"><span class="media-ph__badge"><svg class="media-ph__icon" aria-hidden="true" focusable="false"><use href="#i-database"></use></svg></span></div></div><div class="card__body"><p class="card__kicker">Hango, 2026 — en cours</p><h3 class="card__title">Scraping et enrichissement d&#x27;événements</h3><p class="card__text">Système de scraping qui extrait des données d&#x27;événements, les enrichit puis les intègre dans la base de données de Hango pour les afficher sur la plateforme.</p><ul class="tags" aria-label="Technologies et compétences"><li>Scraping</li><li>Enrichissement de données</li><li>Base de données</li></ul></div></article><article class="card project reveal-item" id="keycloak-sso" data-cat="work"><div class="card__media"><div class="media-ph media-ph--warm" aria-hidden="true"><span class="media-ph__badge"><svg class="media-ph__icon" aria-hidden="true" focusable="false"><use href="#i-shield"></use></svg></span></div></div><div class="card__body"><p class="card__kicker">Stage — Yas Madagascar, 2026</p><h3 class="card__title">Authentification centralisée Keycloak</h3><p class="card__text">Conception et déploiement d&#x27;un système d&#x27;authentification centralisée, et sécurisation d&#x27;une API dans un cluster Kubernetes.</p><ul class="tags" aria-label="Technologies et compétences"><li>Keycloak</li><li class="is-learning">Kubernetes <span class="learning">en apprentissage</span></li></ul></div></article><article class="card project reveal-item" id="transcendence" data-cat="school"><div class="card__media"><div class="media-ph media-ph--cool" aria-hidden="true"><span class="media-ph__badge"><svg class="media-ph__icon" aria-hidden="true" focusable="false"><use href="#i-code"></use></svg></span></div></div><div class="card__body"><p class="card__kicker">Projet de fin de Tronc Commun — 42</p><h3 class="card__title">Transcendence</h3><p class="card__text">Plateforme web immobilière : APIs REST sécurisées avec authentification et contrôle d&#x27;accès, gestion des utilisateurs, des réservations et d&#x27;un système de crédits. Défis : modélisation des données avec Prisma et conteneurisation complète avec Docker.</p><ul class="tags" aria-label="Technologies et compétences"><li>TypeScript</li><li>Fastify</li><li>Prisma</li><li>Docker</li></ul><div class="card__links"><a class="link-arrow" href="https://github.com/Hynoht/transcendences" target="_blank" rel="noopener noreferrer">Code source<span class="visually-hidden"> (nouvel onglet)</span><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-github"></use></svg></a></div></div></article><article class="card project reveal-item" id="webserv" data-cat="school"><div class="card__media"><div class="media-ph media-ph--cool" aria-hidden="true"><span class="media-ph__badge"><svg class="media-ph__icon" aria-hidden="true" focusable="false"><use href="#i-server"></use></svg></span></div></div><div class="card__body"><p class="card__kicker">Cursus 42 — réseau</p><h3 class="card__title">Webserv</h3><p class="card__text">Serveur HTTP/1.1 écrit en C++ from scratch, sans bibliothèque externe : parsing du protocole, méthodes GET, POST et DELETE, clients simultanés gérés en I/O non bloquantes.</p><ul class="tags" aria-label="Technologies et compétences"><li>C++</li><li>HTTP/1.1</li><li>Sockets</li></ul><div class="card__links"><a class="link-arrow" href="https://github.com/Hynoht/webserv" target="_blank" rel="noopener noreferrer">Code source<span class="visually-hidden"> (nouvel onglet)</span><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-github"></use></svg></a></div></div></article><article class="card project reveal-item" id="inception" data-cat="school"><div class="card__media"><div class="media-ph media-ph--cool" aria-hidden="true"><span class="media-ph__badge"><svg class="media-ph__icon" aria-hidden="true" focusable="false"><use href="#i-box"></use></svg></span></div></div><div class="card__body"><p class="card__kicker">Cursus 42 — administration système</p><h3 class="card__title">Inception</h3><p class="card__text">Infrastructure multi-conteneurs orchestrée avec Docker Compose : chaque service tourne dans une image personnalisée écrite from scratch, sans images du Docker Hub. Défis : réseau inter-conteneurs, persistance des données et durcissement de la configuration.</p><ul class="tags" aria-label="Technologies et compétences"><li>Docker</li><li>Docker Compose</li><li>Linux</li><li>NGINX</li></ul><div class="card__links"><a class="link-arrow" href="https://github.com/Hynoht/inception" target="_blank" rel="noopener noreferrer">Code source<span class="visually-hidden"> (nouvel onglet)</span><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-github"></use></svg></a></div></div></article><article class="card project reveal-item" id="hackathon-42" data-cat="hackathon"><div class="card__media"><img class="card__img" src="/assets/img/hackathon-42-1200.webp" srcset="/assets/img/hackathon-42-640.webp 640w, /assets/img/hackathon-42-1200.webp 1200w" sizes="(min-width: 960px) 360px, 100vw" width="1200" height="900" alt="L&#x27;équipe lauréate du hackathon interne de 42 Antananarivo posant devant une bannière Telma" loading="lazy" decoding="async" style="object-position:50% 50%"></div><div class="card__body"><p class="card__kicker">Compétition en équipe — 42 Antananarivo</p><h3 class="card__title">Hackathon interne 42 — 4e place</h3><p class="card__text">Prototypage rapide et travail d&#x27;équipe sous contrainte de temps, dans un environnement compétitif.</p><div class="card__links"><a class="link-arrow" href="https://hackathon42.netlify.app/" target="_blank" rel="noopener noreferrer">Voir les détails<span class="visually-hidden"> (nouvel onglet)</span><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-external"></use></svg></a></div></div></article><article class="card project reveal-item" id="stupid-hackathon" data-cat="hackathon"><div class="card__media"><div class="media-ph media-ph--warm" aria-hidden="true"><span class="media-ph__badge"><svg class="media-ph__icon" aria-hidden="true" focusable="false"><use href="#i-trophy"></use></svg></span></div></div><div class="card__body"><p class="card__kicker">Distinction</p><h3 class="card__title">Prix Homer Simpson — Stupid Hackathon</h3><p class="card__text">Récompense du meilleur pitch de projet.</p></div></article></div>
     <p class="center more"><a class="btn btn--ghost" href="https://github.com/Hynoht" target="_blank" rel="noopener noreferrer">Tous mes dépôts sur GitHub<span class="visually-hidden"> (nouvel onglet)</span><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-github"></use></svg></a></p>
   </div>
 </section><section class="cta-band"><div class="container cta-band__inner"><div><h2 class="cta-band__title">Un projet, un stage ou une collaboration ?</h2><p>Je suis joignable par e-mail ou sur LinkedIn.</p></div><a class="btn btn--primary" href="/contact/">Me contacter<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-right"></use></svg></a></div></section>

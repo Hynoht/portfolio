@@ -5,15 +5,15 @@
 
 ## Profile
 - Name: Tolotra Anthony RANDRIAMBOLOLONA (alias Arthinez)
-- Headline: Full-Stack Developer · Cloud & DevOps · 42 Antananarivo · Certified Trainer at Axian University
+- Headline: Full-Stack Developer · Cloud & DevOps · 42 Antananarivo · Certified Trainer at AXIAN University
 - Location: Antananarivo, Madagascar
 - Languages: French, English, Malagasy
 
 ## Professional experience
-- Junior Developer — Hango (May 2026 – present · 6 mos): Designing a scraping system that extracts event data and enriches it so it can be stored in and displayed from Hango's database.
+- Junior Developer — Hango (May 2026 – present): Designing a scraping system that extracts event data and enriches it so it can be stored in and displayed from Hango's database.
 - Front-End Developer — Hango (Jan 2026 – Mar 2026 · 3 mos): Built the web interface of a platform for discovering and promoting events in Switzerland, helping users easily find parties, outings and cultural events. Live: https://app.hango.ch
 - Integration Intern — Yas Madagascar (Mar 2026 – Jul 2026 · 5 mos): Designed and deployed a centralized authentication system based on Keycloak, and secured an API running in a Kubernetes cluster.
-- Transcender — 42 Antananarivo (Mar 2026 – present · 8 mos): 42 curriculum stage reached after completing the Common Core, concluded by the Transcendence project.
+- Transcender — 42 Antananarivo (Mar 2026 – present): 42 curriculum stage reached after completing the Common Core, concluded by the Transcendence project.
 - Cadet — Common Core — 42 Antananarivo (Feb 2024 – Mar 2026 · 2 yrs 2 mos): Training at 42, a school known for its fully hands-on, peer-to-peer pedagogy: solving complex problems through projects, with solid foundations in C, Linux and algorithms.
 
 ## Involvement & responsibilities
@@ -28,9 +28,9 @@
 ## Projects
 - Event scraping and enrichment — Hango, 2026 — in progress [Web scraping, Data enrichment, Database]: Scraping system that extracts event data, enriches it and loads it into Hango's database so the events can be shown on the platform.
 - Centralized authentication with Keycloak — Internship — Yas Madagascar, 2026 [Keycloak, Kubernetes]: Design and deployment of a centralized authentication system, and securing an API in a Kubernetes cluster.
-- Transcendence — Common Core final project — 42 [TypeScript, Fastify, Prisma, Docker]: Real estate web platform: secure REST APIs with authentication and access control, user management, reservations and a credit system. Challenges: data modeling with Prisma and full containerization with Docker.
-- Webserv — 42 curriculum — networking [C++, HTTP/1.1, Sockets]: HTTP/1.1 server written in C++ from scratch with no external library: protocol parsing, GET, POST and DELETE methods, concurrent clients handled with non-blocking I/O.
-- Inception — 42 curriculum — system administration [Docker, Docker Compose, Linux, NGINX]: Multi-container infrastructure orchestrated with Docker Compose: every service runs in a custom image written from scratch, without Docker Hub images. Challenges: inter-container networking, data persistence and configuration hardening.
+- Transcendence — Common Core final project — 42 [TypeScript, Fastify, Prisma, Docker]: Real estate web platform: secure REST APIs with authentication and access control, user management, reservations and a credit system. Challenges: data modeling with Prisma and full containerization with Docker. Source code: https://github.com/Hynoht/transcendences
+- Webserv — 42 curriculum — networking [C++, HTTP/1.1, Sockets]: HTTP/1.1 server written in C++ from scratch with no external library: protocol parsing, GET, POST and DELETE methods, concurrent clients handled with non-blocking I/O. Source code: https://github.com/Hynoht/webserv
+- Inception — 42 curriculum — system administration [Docker, Docker Compose, Linux, NGINX]: Multi-container infrastructure orchestrated with Docker Compose: every service runs in a custom image written from scratch, without Docker Hub images. Challenges: inter-container networking, data persistence and configuration hardening. Source code: https://github.com/Hynoht/inception
 - 42 internal hackathon — 4th place — Team competition — 42 Antananarivo: Rapid prototyping and teamwork under time pressure in a competitive setting.
 - Homer Simpson Award — Stupid Hackathon — Award: Awarded for the best project pitch.
 
@@ -45,13 +45,20 @@
 - AXIAN University: Certification “Designing and delivering training” (July 2024)
 
 ## Pages
-- [Home](https://arthinez.netlify.app/en/) / [Accueil](https://arthinez.netlify.app/)
-- [Experience](https://arthinez.netlify.app/en/experience/) / [Expériences](https://arthinez.netlify.app/experiences/)
-- [Involvement](https://arthinez.netlify.app/en/involvement/) / [Engagements](https://arthinez.netlify.app/engagements/)
-- [Projects](https://arthinez.netlify.app/en/projects/) / [Projets](https://arthinez.netlify.app/projets/)
-- [Skills](https://arthinez.netlify.app/en/skills/) / [Compétences](https://arthinez.netlify.app/competences/)
-- [About](https://arthinez.netlify.app/en/about/) / [À propos](https://arthinez.netlify.app/a-propos/)
-- [Contact](https://arthinez.netlify.app/en/contact/) / [Contact](https://arthinez.netlify.app/contact/)
+- [Home](https://arthinez.netlify.app/en/): English page
+- [Accueil](https://arthinez.netlify.app/): French page
+- [Experience](https://arthinez.netlify.app/en/experience/): English page
+- [Expériences](https://arthinez.netlify.app/experiences/): French page
+- [Involvement](https://arthinez.netlify.app/en/involvement/): English page
+- [Engagements](https://arthinez.netlify.app/engagements/): French page
+- [Projects](https://arthinez.netlify.app/en/projects/): English page
+- [Projets](https://arthinez.netlify.app/projets/): French page
+- [Skills](https://arthinez.netlify.app/en/skills/): English page
+- [Compétences](https://arthinez.netlify.app/competences/): French page
+- [About](https://arthinez.netlify.app/en/about/): English page
+- [À propos](https://arthinez.netlify.app/a-propos/): French page
+- [Contact](https://arthinez.netlify.app/en/contact/): English page
+- [Contact](https://arthinez.netlify.app/contact/): French page
 
 ## Links
 - GitHub: https://github.com/Hynoht

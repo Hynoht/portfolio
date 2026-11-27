@@ -2,7 +2,8 @@
 
 Polices variables auto-hébergées (aucune requête tierce, compatible avec la CSP `font-src 'self'`) :
 
-- `jost-var.woff2` — Jost, graisses 300 à 700, titres
+- `comfortaa-var.woff2` — Comfortaa, graisses 300 à 700, titres (récupérée via Google Fonts)
+- `jost-var.woff2` — Jost, ancienne police de titres, plus utilisée
 - `inter-var.woff2` — Inter, graisses 300 à 700, texte courant
 
 Sous-ensemble latin, licence SIL Open Font License 1.1, récupérées via Fontsource

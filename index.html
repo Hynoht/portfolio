@@ -7,7 +7,7 @@
 <meta name="description" content="Portfolio de Tolotra Anthony RANDRIAMBOLOLONA (Arthinez), développeur full-stack à Antananarivo, étudiant à 42 : TypeScript, Next.js, Docker, Keycloak, C et C++.">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <meta name="author" content="Tolotra Anthony RANDRIAMBOLOLONA (Arthinez)">
-<meta name="theme-color" content="#FFFFFF">
+<meta name="theme-color" content="#F9EDF0">
 <meta name="color-scheme" content="light">
 <link rel="canonical" href="https://arthinez.netlify.app/">
 <link rel="alternate" hreflang="fr" href="https://arthinez.netlify.app/">
@@ -32,11 +32,11 @@
 <link rel="icon" href="/image/icon-192.png" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="/image/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.webmanifest">
-<link rel="preload" href="/assets/fonts/jost-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/comfortaa-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/fonts.css?v=f1a92b14f6">
-<link rel="stylesheet" href="/css/styles.css?v=f1a92b14f6">
-<script src="/css/script.js?v=f1a92b14f6" defer></script>
+<style>@font-face { font-family: 'Comfortaa'; font-style: normal; font-weight: 300 700; font-display: swap; src: url('/assets/fonts/comfortaa-var.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; } @font-face { font-family: 'Inter'; font-style: normal; font-weight: 300 700; font-display: swap; src: url('/assets/fonts/inter-var.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }</style>
+<link rel="stylesheet" href="/css/styles.css?v=3168af474d">
+<script src="/css/script.js?v=3168af474d" defer></script>
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -62,31 +62,41 @@
    "familyName": "RANDRIAMBOLOLONA",
    "alternateName": [
     "Arthinez",
-    "Tolotra Anthony"
+    "Tolotra Anthony",
+    "Hynoht"
    ],
    "jobTitle": "Développeur Full-Stack",
-   "description": "Full-Stack Developer · Cloud & DevOps · 42 Antananarivo · Formateur certifié Axian University",
-   "image": "https://arthinez.netlify.app/assets/img/portrait-og.jpg",
+   "description": "Développeur full-stack · Cloud & DevOps · 42 Antananarivo · Formateur certifié AXIAN University",
+   "image": {
+    "@type": "ImageObject",
+    "url": "https://arthinez.netlify.app/assets/img/portrait-og.jpg",
+    "width": 1200,
+    "height": 1600
+   },
    "url": "https://arthinez.netlify.app/",
    "email": "mailto:dinandrianom@gmail.com",
    "worksFor": {
     "@type": "Organization",
     "name": "Hango",
-    "url": "https://hango.ch/"
+    "url": "https://hango.ch/",
+    "@id": "https://arthinez.netlify.app/#org-hango"
    },
    "alumniOf": [
     {
      "@type": "EducationalOrganization",
-     "name": "42 Antananarivo"
+     "name": "42 Antananarivo",
+     "@id": "https://arthinez.netlify.app/#org-42-antananarivo"
     },
     {
      "@type": "EducationalOrganization",
-     "name": "AXIAN University"
+     "name": "AXIAN University",
+     "@id": "https://arthinez.netlify.app/#org-axian-university"
     }
    ],
    "memberOf": {
     "@type": "Organization",
-    "name": "Bureau des Étudiants — 42 Antananarivo"
+    "name": "Bureau des Étudiants — 42 Antananarivo",
+    "@id": "https://arthinez.netlify.app/#org-bde-42-antananarivo"
    },
    "address": {
     "@type": "PostalAddress",
@@ -125,9 +135,11 @@
    "hasCredential": {
     "@type": "EducationalOccupationalCredential",
     "name": "Certification « Concevoir et animer des formations »",
+    "dateCreated": "2024-07",
     "recognizedBy": {
      "@type": "Organization",
-     "name": "AXIAN University"
+     "name": "AXIAN University",
+     "@id": "https://arthinez.netlify.app/#org-axian-university"
     }
    },
    "sameAs": [
@@ -148,7 +160,7 @@
    "about": {
     "@id": "https://arthinez.netlify.app/#person"
    },
-   "dateModified": "2026-10-14T00:00:00+03:00",
+   "dateModified": "2026-11-27T00:00:00+03:00",
    "mainEntity": {
     "@id": "https://arthinez.netlify.app/#person"
    }
@@ -183,7 +195,7 @@
   <div class="container hero__grid">
     <div class="hero__text">
       <p class="hero__hello">Bonjour, je suis</p>
-      <h1 class="hero__name">Tolotra Anthony <span class="hero__alias">alias Arthinez</span></h1>
+      <h1 class="hero__name">Tolotra Anthony <span class="hero__surname">RANDRIAMBOLOLONA</span> <span class="hero__alias">alias Arthinez</span></h1>
       <p class="hero__role"><span class="hl-green">Développeur Full-Stack</span> basé à <span class="hl-purple">Antananarivo</span></p>
       <p class="hero__lead">Développeur junior chez Hango et étudiant à 42 Antananarivo. Je construis des applications web en TypeScript et je m’intéresse de près au cloud, au DevOps et à la sécurité.</p>
       <div class="hero__actions">
@@ -201,7 +213,7 @@
   </div>
 </section><section class="section" aria-labelledby="services-title">
   <div class="container">
-    <div class="section-head section-head--center"><p class="eyebrow">Spécialités</p><h2 class="section-title" id="services-title">Ce que je fais</h2></div>
+    <div class="section-head section-head--center"><p class="eyebrow">Ce que je fais</p><h2 class="section-title" id="services-title">Développeur full-stack à Antananarivo</h2></div>
     <ul class="services"><li class="service reveal-item"><span class="service__icon service__icon--c1"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-code"></use></svg></span><h3 class="service__title">Développement full-stack</h3><p>APIs REST sécurisées et interfaces web avec TypeScript, Fastify, Next.js, Prisma et PostgreSQL.</p></li><li class="service reveal-item"><span class="service__icon service__icon--c2"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-cloud"></use></svg></span><h3 class="service__title">Cloud, DevOps &amp; IAM</h3><p>Conteneurisation avec Docker, authentification centralisée avec Keycloak et premiers pas en orchestration Kubernetes.</p></li><li class="service reveal-item"><span class="service__icon service__icon--c3"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-cpu"></use></svg></span><h3 class="service__title">Bases systèmes solides</h3><p>C, C++, Linux et algorithmique, acquis par la pédagogie par projets de 42.</p></li></ul>
     <p class="center"><a class="link-arrow" href="/competences/">Toutes mes compétences<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-right"></use></svg></a></p>
   </div>

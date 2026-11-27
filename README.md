@@ -20,7 +20,7 @@ Portfolio de **Tolotra Anthony RANDRIAMBOLOLONA** (Arthinez), développeur full-
 
 - HTML/CSS/JavaScript vanilla, sans framework ni dépendance côté client
 - Pages statiques **générées** par un script Python sans dépendance (`scripts/build_site.py`)
-- Polices variables auto-hébergées (Jost + Inter), images WebP optimisées
+- Polices variables auto-hébergées (Comfortaa + Inter), images WebP optimisées
 - Hébergement Netlify (en-têtes de sécurité et de cache dans `_headers`)
 
 ## Modifier le contenu

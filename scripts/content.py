@@ -9,8 +9,8 @@ PERSON = {
         "en": "Full-Stack Developer",
     },
     "tagline": {
-        "fr": "Full-Stack Developer · Cloud & DevOps · 42 Antananarivo · Formateur certifié Axian University",
-        "en": "Full-Stack Developer · Cloud & DevOps · 42 Antananarivo · Certified Trainer at Axian University",
+        "fr": "Développeur full-stack · Cloud & DevOps · 42 Antananarivo · Formateur certifié AXIAN University",
+        "en": "Full-Stack Developer · Cloud & DevOps · 42 Antananarivo · Certified Trainer at AXIAN University",
     },
     "location": "Antananarivo, Madagascar",
     "email": "dinandrianom@gmail.com",
@@ -26,6 +26,7 @@ PERSON = {
 EXPERIENCES = [
     {
         "id": "hango",
+        "project": "hango-scraping",
         "group": "work",
         "title": {"fr": "Développeur junior", "en": "Junior Developer"},
         "org": "Hango",
@@ -81,6 +82,7 @@ EXPERIENCES = [
     },
     {
         "id": "yas",
+        "project": "keycloak-sso",
         "group": "work",
         "title": {"fr": "Stagiaire intégration", "en": "Integration Intern"},
         "org": "Yas Madagascar",
@@ -105,6 +107,7 @@ EXPERIENCES = [
     },
     {
         "id": "42-transcender",
+        "project": "transcendence",
         "group": "school",
         "title": "Transcender",
         "org": "42 Antananarivo",
@@ -320,7 +323,8 @@ PROJECTS = [
             "en": "Real estate web platform: secure REST APIs with authentication and access control, user management, reservations and a credit system. Challenges: data modeling with Prisma and full containerization with Docker.",
         },
         "tech": ["TypeScript", "Fastify", "Prisma", "Docker"],
-        "links": [],
+        "links": [("github", "https://github.com/Hynoht/transcendences")],
+        "language": "TypeScript",
         "icon": "code",
     },
     {
@@ -333,7 +337,8 @@ PROJECTS = [
             "en": "HTTP/1.1 server written in C++ from scratch with no external library: protocol parsing, GET, POST and DELETE methods, concurrent clients handled with non-blocking I/O.",
         },
         "tech": ["C++", "HTTP/1.1", {"fr": "Sockets", "en": "Sockets"}],
-        "links": [],
+        "links": [("github", "https://github.com/Hynoht/webserv")],
+        "language": "C++",
         "icon": "server",
     },
     {
@@ -346,7 +351,7 @@ PROJECTS = [
             "en": "Multi-container infrastructure orchestrated with Docker Compose: every service runs in a custom image written from scratch, without Docker Hub images. Challenges: inter-container networking, data persistence and configuration hardening.",
         },
         "tech": ["Docker", "Docker Compose", "Linux", "NGINX"],
-        "links": [],
+        "links": [("github", "https://github.com/Hynoht/inception")],
         "icon": "box",
     },
     {
@@ -431,6 +436,7 @@ EDUCATION = [
         "org": "AXIAN University",
         "title": {"fr": "Certification « Concevoir et animer des formations »", "en": "Certification “Designing and delivering training”"},
         "period": {"fr": "Juillet 2024", "en": "July 2024"},
+        "iso": "2024-07",
     },
 ]
 
