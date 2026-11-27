@@ -1,1 +1,30 @@
+# Doublons de la page d'accueil
+/index.html      /      301!
+/en/index.html   /en/   301!
+
+# Fichiers du dépôt qui ne font pas partie du site (publish = ".")
+/scripts/*                              /404.html  404!
+/README.md                              /404.html  404!
+/figma-pages.md                         /404.html  404!
+/build.sh                               /404.html  404!
+/package.json                           /404.html  404!
+/netlify.toml                           /404.html  404!
+/Profile.pdf                            /404.html  404!
+/variation-1-terminal.html              /404.html  404!
+/22b705697a6ecc280244a30ea0d536dc.jpg   /404.html  404!
+
+# Originaux conservés dans le dépôt mais non référencés par le site
+/images/*               /404.html  404!
+/styles/*               /404.html  404!
+/assets/profile.jpg     /404.html  404!
+/image/image.jpg        /404.html  404!
+/image/image.webp       /404.html  404!
+/image/image-192.jpg    /404.html  404!
+/image/image-192.webp   /404.html  404!
+/image/hackathon.jpg    /404.html  404!
+/image/c.png            /404.html  404!
+/image/cpp.png          /404.html  404!
+/image/docker.png       /404.html  404!
+/image/linux.png        /404.html  404!
+
 /blind42.sh  /403.html  403!  Condition=Header:User-Agent,!curl

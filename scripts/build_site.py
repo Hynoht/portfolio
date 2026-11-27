@@ -125,8 +125,8 @@ NAV_LABELS = {
 }
 META = {
     "home": {
-        "title": {"fr": "Tolotra Anthony RANDRIAMBOLOLONA (Arthinez) — Développeur Full-Stack",
-                  "en": "Tolotra Anthony RANDRIAMBOLOLONA (Arthinez) — Full-Stack Developer"},
+        "title": {"fr": "Tolotra Anthony (Arthinez) — Développeur Full-Stack, Antananarivo",
+                  "en": "Tolotra Anthony (Arthinez) — Full-Stack Developer, Antananarivo"},
         "desc": {"fr": "Portfolio de Tolotra Anthony RANDRIAMBOLOLONA (Arthinez), développeur full-stack à Antananarivo, étudiant à 42 : TypeScript, Next.js, Docker, Keycloak, C et C++.",
                  "en": "Portfolio of Tolotra Anthony RANDRIAMBOLOLONA (Arthinez), full-stack developer in Antananarivo and 42 student: TypeScript, Next.js, Docker, Keycloak, C and C++."},
     },
@@ -601,6 +601,7 @@ def home(lang):
 </section>'''
 
     months_42 = duration((2024, 2), None, lang)
+    bde_years = f"{C.BDE['start'][0]}–{C.BDE['end'][0]}"
     split = f'''<section class="section section--tint" aria-labelledby="journey-title">
   <div class="container split">
     <div class="split__media reveal-item">
@@ -612,7 +613,7 @@ def home(lang):
     <div class="split__text">
       {section_head("Mon parcours" if fr else "My journey", "Du code bas niveau aux applications web" if fr else "From low-level code to web applications", hid="journey-title")}
       <p>{f"Entré à <a class=\"text-link\" href=\"{url('cursus', lang)}\">42 Antananarivo</a> en février 2024, j’ai appris à résoudre des problèmes complexes par la pratique et le travail en équipe : C, C++, Linux, puis développement web et infrastructure. En 2026, j’ai développé l’interface web de la plateforme d’événements Hango, effectué un stage d’intégration chez Yas Madagascar autour de Keycloak, puis rejoint Hango comme développeur junior." if fr else f"I joined <a class=\"text-link\" href=\"{url('cursus', lang)}\">42 Antananarivo</a> in February 2024 and learned to solve complex problems through practice and teamwork: C, C++, Linux, then web development and infrastructure. In 2026 I built the web interface of Hango’s events platform, completed an integration internship at Yas Madagascar around Keycloak, then joined Hango as a junior developer."}</p>
-      <p>{"En parallèle, je m’engage au BDE de mon école et j’anime des formations au numérique." if fr else "Alongside this, I’m involved in my school’s Student Council and I deliver digital skills training."}</p>
+      <p>{f"En parallèle, j’ai été trésorier et responsable communication du BDE de mon école ({bde_years}) et j’ai animé des formations au numérique." if fr else f"Alongside this, I served as treasurer and communications manager of my school’s Student Council ({bde_years}) and delivered digital skills training."}</p>
       <div class="btn-row">
         <a class="btn btn--primary" href="{url("experience", lang)}">{"Mes expériences" if fr else "My experience"}{icon("arrow-right")}</a>
         <a class="btn btn--ghost" href="{url("about", lang)}">{"En savoir plus" if fr else "More about me"}</a>

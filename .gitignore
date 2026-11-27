@@ -31,3 +31,6 @@ Thumbs.db
 
 dist/
 build/
+
+# Rapports d'audit SEO locaux (ne pas publier)
+*-audit/
