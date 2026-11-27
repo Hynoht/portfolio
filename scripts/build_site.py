@@ -143,8 +143,8 @@ META = {
                  "en": "Treasurer and communications manager of the 42 Antananarivo Student Council, event organization and digital training for Parklife and Grandir Dignement Madagascar."},
     },
     "projects": {
-        "title": {"fr": "Projets techniques — Transcendence, Webserv, Inception | Arthinez",
-                  "en": "Technical projects — Transcendence, Webserv, Inception | Arthinez"},
+        "title": {"fr": "Projets — SSO Keycloak, scraping Hango, hackathons | Arthinez",
+                  "en": "Projects — Keycloak SSO, Hango scraping, hackathons | Arthinez"},
         "desc": {"fr": "Projets de Tolotra Anthony : authentification Keycloak, plateforme web TypeScript, serveur HTTP en C++, infrastructure Docker et hackathons à 42 Antananarivo.",
                  "en": "Projects by Tolotra Anthony: Keycloak authentication, TypeScript web platform, C++ HTTP server, Docker infrastructure and hackathons at 42 Antananarivo."},
     },
@@ -321,22 +321,28 @@ def project_card(p, lang):
         label = UI[lang]["github"] if kind == "github" else UI[lang]["details"]
         ico = "github" if kind == "github" else "external"
         links += ext_link(href, f'{label}', lang, ico=ico)
+    if any(c["id"] == p["id"] for c in C.CURSUS_PROJECTS):
+        links += (f'<a class="link-arrow" href="{url("cursus", lang)}#{p["id"]}">'
+                  f'{e(p["title"], lang)} {"en détail" if lang == "fr" else "in detail"}{icon("arrow-right")}</a>')
     card_links = f'<div class="card__links">{links}</div>' if links else ""
+    points = ""
+    if p.get("points"):
+        points = '<ul class="checklist">' + "".join(f"<li>{e(x, lang)}</li>" for x in p["points"]) + "</ul>"
     return (f'<article class="card project reveal-item" id="{p["id"]}" data-cat="{p["cat"]}">'
             f'<div class="card__media">{media}</div><div class="card__body">'
             f'<p class="card__kicker">{e(p["context"], lang)}</p>'
             f'<h3 class="card__title">{e(p["title"], lang)}</h3>'
-            f'<p class="card__text">{e(p["summary"], lang)}</p>{tags(p["tech"], lang)}'
+            f'<p class="card__text">{e(p["summary"], lang)}</p>{points}{tags(p["tech"], lang)}'
             f'{card_links}</div></article>')
 
 
 def cta_band(lang):
     if lang == "fr":
-        title, text, btn = ("Un projet, un stage ou une collaboration ?",
-                            "Je suis joignable par e-mail ou sur LinkedIn.", "Me contacter")
+        title, text, btn = ("Envie d’échanger ?",
+                            "Je suis en poste chez Hango et pas en recherche active pour le moment, mais je reste joignable par e-mail ou sur LinkedIn.", "Me contacter")
     else:
-        title, text, btn = ("A project, an internship or a collaboration?",
-                            "You can reach me by email or on LinkedIn.", "Get in touch")
+        title, text, btn = ("Want to talk?",
+                            "I’m working at Hango and not actively looking at the moment, but you can still reach me by email or on LinkedIn.", "Get in touch")
     return (f'<section class="cta-band"><div class="container cta-band__inner">'
             f'<div><h2 class="cta-band__title">{title}</h2><p>{text}</p></div>'
             f'<a class="btn btn--primary" href="{url("contact", lang)}">{btn}{icon("arrow-right")}</a>'
@@ -439,7 +445,7 @@ def person_ld(lang):
         "address": {"@type": "PostalAddress", "addressLocality": "Antananarivo", "addressCountry": "MG"},
         "knowsLanguage": ["fr", "en", "mg"],
         "knowsAbout": sorted({t(i, "en") for g in C.SKILL_GROUPS[:3] for i in g["items"]} - C.LEARNING),
-        "award": ["4th place — 42 Antananarivo internal hackathon", "Homer Simpson Award — Stupid Hackathon (best pitch)"],
+        "award": ["4th place — 42 Antananarivo internal hackathon (June 27, 2024)", "Homer Simpson Award — Stupid Hackathon (best pitch)"],
         "hasCredential": {"@type": "EducationalOccupationalCredential",
                           "name": t(C.EDUCATION[1]["title"], lang),
                           "dateCreated": C.EDUCATION[1]["iso"],
@@ -515,7 +521,6 @@ def layout(lang, page, main, extra_ld=None, robots="index, follow, max-image-pre
 <meta property="og:locale" content="{og_locale}">
 <meta property="og:locale:alternate" content="{og_alt}">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:creator" content="@ArthynezDev">
 <meta name="twitter:title" content="{title}">
 <meta name="twitter:description" content="{desc}">
 <meta name="twitter:image" content="{og_img}">
@@ -608,7 +613,7 @@ def home(lang):
       <span class="scribble" aria-hidden="true"></span>
       <div class="split__photo">{picture(ABOUT_PHOTO, lang, "split__img", sizes="(min-width: 960px) 480px, 100vw")}</div>
       <p class="stat stat--a"><strong class="stat__num hl-green">{months_42.split(" ")[0]}</strong><span>{"ans à 42" if fr else "years at 42"}<br>Antananarivo</span></p>
-      <p class="stat stat--b"><strong class="stat__num hl-purple">130</strong><span>{"collaborateurs" if fr else "employees"}<br>{"formés" if fr else "trained"}</span></p>
+      <p class="stat stat--b"><strong class="stat__num hl-purple">130</strong><span>{"collaborateurs" if fr else "Parklife staff"}<br>{"Parklife formés" if fr else "trained"}</span></p>
     </div>
     <div class="split__text">
       {section_head("Mon parcours" if fr else "My journey", "Du code bas niveau aux applications web" if fr else "From low-level code to web applications", hid="journey-title")}
@@ -755,18 +760,7 @@ def involvement_page(lang):
     <p class="callout reveal-item">{icon("award")}<span><strong>{e(cert["title"], lang)}</strong> — {cert["org"]}, {e(cert["period"], lang)}</span></p>
   </div>
 </section>'''
-    ld = [{"@type": "Event", "@id": abs_url(url("involvement", lang)) + "#" + ev["id"], "name": ev["title"],
-           "description": t(ev["summary"], lang),
-           "eventStatus": "https://schema.org/EventScheduled",
-           "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-           "location": {"@type": "Place", "name": t(ev["place"], lang),
-                        "address": {"@type": "PostalAddress", "addressCountry": "MG",
-                                    **({"addressLocality": "Antananarivo"} if "Antananarivo" in t(ev["place"], lang) else {})}},
-           "startDate": ev["iso"], "organizer": org_ld(BDE_NAME),
-           **({"sponsor": [{"@type": "Organization", "name": n} for n in ev["partners"]]} if ev.get("partners") else {}),
-           "image": abs_url(f'/assets/img/{ev["image"]["src"]}-{ev["image"]["sizes"][-1]}.webp')}
-          for ev in C.EVENTS]
-    return body + cta_band(lang), ld
+    return body + cta_band(lang), []
 
 
 def projects_page(lang):
@@ -871,10 +865,11 @@ def skills_page(lang):
         f'<section class="skill-group reveal-item" aria-labelledby="sg-{g["id"]}"><div class="skill-group__head">'
         f'<span class="service__icon service__icon--c{i % 3 + 1}">{icon(g["icon"])}</span>'
         f'<h2 class="skill-group__title" id="sg-{g["id"]}">{e(g["title"], lang)}</h2></div>'
-        f'{tags(g["items"], lang, "chips")}{used_in(g, lang)}</section>' for i, g in enumerate(C.SKILL_GROUPS))
+        f'{tags(g["items"], lang, "chips")}<p class="skill-group__used">{e(g["context"], lang)}</p>{used_in(g, lang)}</section>'
+        for i, g in enumerate(C.SKILL_GROUPS))
     langs = "".join(f"<li>{x}</li>" for x in C.PERSON["languages"][lang])
     body = page_hero(lang, "skills", "Boîte à outils" if fr else "Toolbox",
-                     "Compétences" if fr else "Skills",
+                     "Compétences en développement full-stack et DevOps" if fr else "Full-stack development and DevOps skills",
                      "Les langages, frameworks et outils que j’utilise en projet et en entreprise." if fr else
                      "The languages, frameworks and tools I use in projects and at work.")
     body += f'''<section class="section section--tight">
@@ -908,13 +903,14 @@ def about_page(lang):
         f'<li class="service reveal-item"><span class="service__icon service__icon--c{i + 1}">{icon(it["icon"])}</span>'
         f'<h3 class="service__title">{e(it["title"], lang)}</h3><p>{e(it["text"], lang)}</p></li>' for i, it in enumerate(C.INTERESTS))
     body = page_hero(lang, "about", "À propos" if fr else "About me",
-                     "Curieux, pragmatique et tourné vers les autres" if fr else "Curious, pragmatic and people-minded",
-                     "Mon parcours, ma formation et ce qui me motive." if fr else "My background, education and what drives me.")
+                     "À propos de Tolotra Anthony (Arthinez)" if fr else "About Tolotra Anthony (Arthinez)",
+                     "Curieux, pragmatique et tourné vers les autres : mon parcours, ma formation et ce qui me motive." if fr else
+                     "Curious, pragmatic and people-minded: my background, education and what drives me.")
     body += f'''<section class="section section--tight" aria-labelledby="bio-title">
   <div class="container split split--about">
     <div class="split__text">
       <h2 class="section-title" id="bio-title">{"Qui suis-je ?" if fr else "Who am I?"}</h2>
-      <p>{"Je m’appelle Tolotra Anthony RANDRIAMBOLOLONA — Arthinez en ligne. Je suis développeur full-stack à Antananarivo, passionné par la technologie et tout ce qui l’entoure." if fr else "My name is Tolotra Anthony RANDRIAMBOLOLONA — Arthinez online. I’m a full-stack developer in Antananarivo, passionate about technology and everything around it."}</p>
+      <p>{"Je m’appelle Tolotra Anthony RANDRIAMBOLOLONA — Arthinez en ligne, Hynoht sur GitHub. Je suis développeur full-stack junior chez Hango à Antananarivo et étudiant à 42 Antananarivo depuis février 2024." if fr else "My name is Tolotra Anthony RANDRIAMBOLOLONA — Arthinez online, Hynoht on GitHub. I’m a junior full-stack developer at Hango in Antananarivo and a student at 42 Antananarivo since February 2024."}</p>
       <p>{"Depuis février 2024, je me forme à 42 Antananarivo, une école reconnue pour sa pédagogie innovante : pas de cours magistraux, mais des projets concrets et du peer-learning. J’y ai acquis des bases solides en C, Linux et algorithmique, puis en développement web et en infrastructure." if fr else "Since February 2024 I’ve been training at 42 Antananarivo, a school known for its innovative pedagogy: no lectures, just real projects and peer learning. There I built solid foundations in C, Linux and algorithms, then in web development and infrastructure."}</p>
       <p>{"Je suis motivé par la curiosité, l’apprentissage continu et l’envie de contribuer de manière significative au monde numérique de demain — y compris en le rendant accessible à tous, à travers les formations que j’anime." if fr else "I’m driven by curiosity, continuous learning and the ambition to contribute meaningfully to tomorrow’s digital world — including making it accessible to everyone through the training sessions I deliver."}</p>
       <div class="btn-row">
@@ -943,7 +939,7 @@ def about_page(lang):
   <div class="container">
     {section_head("Distinctions" if fr else "Awards", "Hackathons" if fr else "Hackathons", hid="awards-title")}
     <ul class="awards">
-      <li class="reveal-item">{icon("trophy")}<div><strong>{"4e place — Hackathon interne 42 Antananarivo" if fr else "4th place — 42 Antananarivo internal hackathon"}</strong><p>{"Résolution de problèmes et travail d’équipe en environnement compétitif." if fr else "Problem solving and teamwork in a competitive setting."}</p></div></li>
+      <li class="reveal-item">{icon("trophy")}<div><strong>{"4e place — Hackathon interne 42 Antananarivo, 27 juin 2024" if fr else "4th place — 42 Antananarivo internal hackathon, June 27, 2024"}</strong><p>{"Résolution de problèmes et travail d’équipe en environnement compétitif." if fr else "Problem solving and teamwork in a competitive setting."}</p></div></li>
       <li class="reveal-item">{icon("award")}<div><strong>{"Prix Homer Simpson — Stupid Hackathon" if fr else "Homer Simpson Award — Stupid Hackathon"}</strong><p>{"Meilleur pitch de projet." if fr else "Best project pitch."}</p></div></li>
     </ul>
     <p><a class="link-arrow" href="{url("projects", lang)}#hackathon-42">{"Voir les hackathons dans les projets" if fr else "See the hackathons in projects"}{icon("arrow-right")}</a></p>
@@ -967,15 +963,15 @@ def contact_page(lang):
         f'<span class="contact-card__icon">{icon(i)}</span><span class="contact-card__label">{lbl}</span>'
         f'<span class="contact-card__value">{html.escape(val)}</span>{new_tab if ext else ""}</a></li>'
         for i, lbl, val, href, ext in items)
-    body = page_hero(lang, "contact", "Contact", "Travaillons ensemble" if fr else "Let’s work together",
-                     "Une question, une opportunité ou un projet ? Écrivez-moi : je réponds rapidement." if fr else
-                     "A question, an opportunity or a project? Drop me a line.")
+    body = page_hero(lang, "contact", "Contact", "Contacter Tolotra Anthony (Arthinez)" if fr else "Contact Tolotra Anthony (Arthinez)",
+                     "Je suis en poste chez Hango et pas en recherche active pour le moment. Pour une question ou un échange, écrivez-moi : je réponds rapidement." if fr else
+                     "I’m working at Hango and not actively looking at the moment. For a question or a chat, drop me a line.")
     body += f'''<section class="section section--tight" aria-labelledby="contact-title">
   <div class="container">
     <h2 class="visually-hidden" id="contact-title">{"Moyens de contact" if fr else "Ways to reach me"}</h2>
     <ul class="contact-grid">{cards}</ul>
     <div class="contact-extra">
-      <p>{icon("pin")}{p["location"]} · {"Français, anglais, malgache" if fr else "French, English, Malagasy"}</p>
+      <p>{icon("pin")}{p["location"]} (UTC+3) · {"Français, anglais, malgache" if fr else "French, English, Malagasy"}</p>
       <a class="btn btn--primary" href="{p["cv"]}" download>{icon("download")}{UI[lang]["cv"]}</a>
     </div>
   </div>

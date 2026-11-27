@@ -25,7 +25,6 @@
 <meta property="og:locale" content="fr_FR">
 <meta property="og:locale:alternate" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:creator" content="@ArthynezDev">
 <meta name="twitter:title" content="Cursus 42 Antananarivo — Webserv, Inception, Transcendence | Arthinez">
 <meta name="twitter:description" content="Le parcours de Tolotra Anthony (Arthinez) à 42 Antananarivo : Tronc Commun, puis les projets Webserv, Inception et Transcendence expliqués un par un.">
 <meta name="twitter:image" content="https://arthinez.netlify.app/assets/img/portrait-og.jpg">
@@ -115,6 +114,7 @@
     "mg"
    ],
    "knowsAbout": [
+    "APISIX",
     "Algorithms",
     "C",
     "C++",
@@ -124,6 +124,8 @@
     "Fastify",
     "HTML",
     "HTTP / sockets",
+    "HashiCorp Vault",
+    "Helm",
     "JavaScript",
     "Keycloak",
     "Linux / Unix",
@@ -132,10 +134,11 @@
     "Node.js",
     "PostgreSQL",
     "Prisma ORM",
+    "Terraform",
     "TypeScript"
    ],
    "award": [
-    "4th place — 42 Antananarivo internal hackathon",
+    "4th place — 42 Antananarivo internal hackathon (June 27, 2024)",
     "Homer Simpson Award — Stupid Hackathon (best pitch)"
    ],
    "hasCredential": {
@@ -238,7 +241,7 @@
     <div class="section-head"><p class="eyebrow">Projets</p><h2 class="section-title" id="cases-title">Mes projets du cursus 42</h2><p class="section-head__intro">Trois projets du Tronc Commun, avec leur code source.</p></div>
     <div class="case-list"><article class="case reveal-item" id="webserv"><p class="card__kicker">Réseau · C++98 · projet en binôme</p><h3 class="case__title">Webserv</h3><p>Écrire son propre serveur HTTP/1.1 en C++98, sans bibliothèque externe, capable de servir un vrai site dans un navigateur.</p><h4 class="case__sub">Ce que j’ai construit</h4><ul class="checklist"><li>Fichier de configuration inspiré de NGINX : plusieurs serveurs et ports, blocs location, méthodes autorisées, autoindex, pages d&#x27;erreur, taille maximale du corps et redirections.</li><li>Parseur de configuration avec validation des directives et gestion des erreurs, accompagné de fichiers de configuration de test.</li><li>Méthodes GET, POST et DELETE, envoi de fichiers en multipart/form-data et corps de requête en transfert « chunked ».</li><li>Exécution de scripts CGI (PHP) dans un processus séparé, avec fork et execve.</li><li>Une seule boucle poll() pour suivre tous les clients connectés en même temps.</li></ul><ul class="tags" aria-label="Technologies et compétences"><li>C++98</li><li>HTTP/1.1</li><li>Sockets</li><li>poll()</li><li>CGI</li></ul><div class="card__links"><a class="link-arrow" href="https://github.com/Hynoht/webserv" target="_blank" rel="noopener noreferrer">Code source<span class="visually-hidden"> (nouvel onglet)</span><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-github"></use></svg></a><a class="link-arrow" href="/projets/#webserv">Voir dans les projets<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-right"></use></svg></a></div></article><article class="case reveal-item" id="inception"><p class="card__kicker">Administration système · Docker</p><h3 class="case__title">Inception</h3><p>Monter une petite infrastructure web complète avec Docker Compose, en construisant soi-même chaque image au lieu d&#x27;utiliser des images de service toutes faites.</p><h4 class="case__sub">Ce que j’ai construit</h4><ul class="checklist"><li>NGINX comme unique point d&#x27;entrée, en HTTPS seulement (TLS 1.2, port 443).</li><li>WordPress avec PHP-FPM et MariaDB, chacun dans son conteneur, installés et configurés par script avec WP-CLI.</li><li>Toutes les images construites à partir de Debian Bullseye avec mes propres Dockerfile.</li><li>Mots de passe transmis par Docker secrets, données conservées dans des volumes, réseau bridge dédié.</li><li>Bonus : cache Redis pour WordPress, serveur FTP (vsftpd), Adminer, phpMyAdmin et un site statique.</li></ul><ul class="tags" aria-label="Technologies et compétences"><li>Docker</li><li>Docker Compose</li><li>NGINX</li><li>MariaDB</li><li>WordPress</li><li>Redis</li><li>Debian</li></ul><div class="card__links"><a class="link-arrow" href="https://github.com/Hynoht/inception" target="_blank" rel="noopener noreferrer">Code source<span class="visually-hidden"> (nouvel onglet)</span><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-github"></use></svg></a><a class="link-arrow" href="/projets/#inception">Voir dans les projets<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-right"></use></svg></a></div></article><article class="case reveal-item" id="transcendence"><p class="card__kicker">Projet final du Tronc Commun · web full-stack</p><h3 class="case__title">Transcendence — Trust Estate MG</h3><p>Trust Estate MG est une place de marché immobilière pensée pour Madagascar, fondée sur la « confiance progressive » : profils vérifiés, signaux de sérieux et réservation de visite.</p><h4 class="case__sub">Ce que j’ai construit</h4><ul class="checklist"><li>Architecture en microservices derrière une passerelle NGINX : authentification, annonces, réservations, crédits et assistant IA.</li><li>Service d&#x27;authentification en Fastify et TypeScript : inscription, connexion, jeton d&#x27;accès JWT de 15 minutes et jeton de rafraîchissement de 7 jours.</li><li>Vérification de l&#x27;adresse e-mail, mot de passe oublié avec limitation de débit et connexion avec Google (OAuth).</li><li>Modèle de données Prisma et PostgreSQL : utilisateurs, rôles, score de confiance et solde de crédits.</li><li>Spécifications rédigées dans le dépôt : parcours acheteur et vendeur, contrats d&#x27;API et modèles de données.</li></ul><ul class="tags" aria-label="Technologies et compétences"><li>TypeScript</li><li>Fastify</li><li>Prisma</li><li>PostgreSQL</li><li>Next.js</li><li>NGINX</li><li>Docker</li></ul><div class="card__links"><a class="link-arrow" href="https://github.com/Hynoht/transcendences" target="_blank" rel="noopener noreferrer">Code source<span class="visually-hidden"> (nouvel onglet)</span><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-github"></use></svg></a><a class="link-arrow" href="/projets/#transcendence">Voir dans les projets<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-right"></use></svg></a></div></article></div>
   </div>
-</section><section class="cta-band"><div class="container cta-band__inner"><div><h2 class="cta-band__title">Un projet, un stage ou une collaboration ?</h2><p>Je suis joignable par e-mail ou sur LinkedIn.</p></div><a class="btn btn--primary" href="/contact/">Me contacter<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-right"></use></svg></a></div></section>
+</section><section class="cta-band"><div class="container cta-band__inner"><div><h2 class="cta-band__title">Envie d’échanger ?</h2><p>Je suis en poste chez Hango et pas en recherche active pour le moment, mais je reste joignable par e-mail ou sur LinkedIn.</p></div><a class="btn btn--primary" href="/contact/">Me contacter<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-right"></use></svg></a></div></section>
 </main>
 <footer class="site-footer">
   <div class="container site-footer__grid">

@@ -25,7 +25,6 @@
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="fr_FR">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:creator" content="@ArthynezDev">
 <meta name="twitter:title" content="42 Antananarivo curriculum — Webserv, Inception, Transcendence | Arthinez">
 <meta name="twitter:description" content="Tolotra Anthony (Arthinez) at 42 Antananarivo: the Common Core, then the Webserv, Inception and Transcendence projects explained one by one.">
 <meta name="twitter:image" content="https://arthinez.netlify.app/assets/img/portrait-og.jpg">
@@ -115,6 +114,7 @@
     "mg"
    ],
    "knowsAbout": [
+    "APISIX",
     "Algorithms",
     "C",
     "C++",
@@ -124,6 +124,8 @@
     "Fastify",
     "HTML",
     "HTTP / sockets",
+    "HashiCorp Vault",
+    "Helm",
     "JavaScript",
     "Keycloak",
     "Linux / Unix",
@@ -132,10 +134,11 @@
     "Node.js",
     "PostgreSQL",
     "Prisma ORM",
+    "Terraform",
     "TypeScript"
    ],
    "award": [
-    "4th place — 42 Antananarivo internal hackathon",
+    "4th place — 42 Antananarivo internal hackathon (June 27, 2024)",
     "Homer Simpson Award — Stupid Hackathon (best pitch)"
    ],
    "hasCredential": {
@@ -238,7 +241,7 @@
     <div class="section-head"><p class="eyebrow">Projects</p><h2 class="section-title" id="cases-title">My 42 curriculum projects</h2><p class="section-head__intro">Three Common Core projects, with their source code.</p></div>
     <div class="case-list"><article class="case reveal-item" id="webserv"><p class="card__kicker">Networking · C++98 · pair project</p><h3 class="case__title">Webserv</h3><p>Write an HTTP/1.1 server in C++98 with no external library, able to serve a real website to a browser.</p><h4 class="case__sub">What I built</h4><ul class="checklist"><li>NGINX-style configuration file: several servers and ports, location blocks, allowed methods, autoindex, error pages, maximum body size and redirects.</li><li>Configuration parser with directive validation and error handling, shipped with test configuration files.</li><li>GET, POST and DELETE methods, multipart/form-data file uploads and chunked request bodies.</li><li>CGI script execution (PHP) in a separate process, using fork and execve.</li><li>A single poll() loop to follow every connected client at the same time.</li></ul><ul class="tags" aria-label="Technologies and skills"><li>C++98</li><li>HTTP/1.1</li><li>Sockets</li><li>poll()</li><li>CGI</li></ul><div class="card__links"><a class="link-arrow" href="https://github.com/Hynoht/webserv" target="_blank" rel="noopener noreferrer">Source code<span class="visually-hidden"> (new tab)</span><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-github"></use></svg></a><a class="link-arrow" href="/en/projects/#webserv">See in projects<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-right"></use></svg></a></div></article><article class="case reveal-item" id="inception"><p class="card__kicker">System administration · Docker</p><h3 class="case__title">Inception</h3><p>Build a small but complete web infrastructure with Docker Compose, writing every image yourself instead of pulling ready-made service images.</p><h4 class="case__sub">What I built</h4><ul class="checklist"><li>NGINX as the single entry point, HTTPS only (TLS 1.2, port 443).</li><li>WordPress with PHP-FPM and MariaDB, each in its own container, installed and configured by script with WP-CLI.</li><li>Every image built from Debian Bullseye with my own Dockerfiles.</li><li>Passwords passed through Docker secrets, data kept in volumes, a dedicated bridge network.</li><li>Bonus: Redis cache for WordPress, an FTP server (vsftpd), Adminer, phpMyAdmin and a static site.</li></ul><ul class="tags" aria-label="Technologies and skills"><li>Docker</li><li>Docker Compose</li><li>NGINX</li><li>MariaDB</li><li>WordPress</li><li>Redis</li><li>Debian</li></ul><div class="card__links"><a class="link-arrow" href="https://github.com/Hynoht/inception" target="_blank" rel="noopener noreferrer">Source code<span class="visually-hidden"> (new tab)</span><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-github"></use></svg></a><a class="link-arrow" href="/en/projects/#inception">See in projects<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-right"></use></svg></a></div></article><article class="case reveal-item" id="transcendence"><p class="card__kicker">Common Core final project · full-stack web</p><h3 class="case__title">Transcendence — Trust Estate MG</h3><p>Trust Estate MG is a real estate marketplace designed for Madagascar and built on “progressive trust”: verified profiles, signals of seriousness and visit booking.</p><h4 class="case__sub">What I built</h4><ul class="checklist"><li>Microservice architecture behind an NGINX gateway: authentication, listings, reservations, credits and an AI assistant.</li><li>Authentication service in Fastify and TypeScript: sign-up, login, a 15-minute JWT access token and a 7-day refresh token.</li><li>Email verification, rate-limited password reset and Google sign-in (OAuth).</li><li>Prisma and PostgreSQL data model: users, roles, trust score and credit balance.</li><li>Specifications written in the repository: buyer and seller journeys, API contracts and data models.</li></ul><ul class="tags" aria-label="Technologies and skills"><li>TypeScript</li><li>Fastify</li><li>Prisma</li><li>PostgreSQL</li><li>Next.js</li><li>NGINX</li><li>Docker</li></ul><div class="card__links"><a class="link-arrow" href="https://github.com/Hynoht/transcendences" target="_blank" rel="noopener noreferrer">Source code<span class="visually-hidden"> (new tab)</span><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-github"></use></svg></a><a class="link-arrow" href="/en/projects/#transcendence">See in projects<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-right"></use></svg></a></div></article></div>
   </div>
-</section><section class="cta-band"><div class="container cta-band__inner"><div><h2 class="cta-band__title">A project, an internship or a collaboration?</h2><p>You can reach me by email or on LinkedIn.</p></div><a class="btn btn--primary" href="/en/contact/">Get in touch<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-right"></use></svg></a></div></section>
+</section><section class="cta-band"><div class="container cta-band__inner"><div><h2 class="cta-band__title">Want to talk?</h2><p>I’m working at Hango and not actively looking at the moment, but you can still reach me by email or on LinkedIn.</p></div><a class="btn btn--primary" href="/en/contact/">Get in touch<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-right"></use></svg></a></div></section>
 </main>
 <footer class="site-footer">
   <div class="container site-footer__grid">

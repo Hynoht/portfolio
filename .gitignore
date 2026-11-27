@@ -34,3 +34,6 @@ build/
 
 # Rapports d'audit SEO locaux (ne pas publier)
 *-audit/
+
+# Documents internes (ne pas publier)
+*.docx

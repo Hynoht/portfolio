@@ -27,4 +27,3 @@
 /image/docker.png       /404.html  404!
 /image/linux.png        /404.html  404!
 
-/blind42.sh  /403.html  403!  Condition=Header:User-Agent,!curl

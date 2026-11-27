@@ -25,7 +25,6 @@
 <meta property="og:locale" content="fr_FR">
 <meta property="og:locale:alternate" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:creator" content="@ArthynezDev">
 <meta name="twitter:title" content="Engagements associatifs — BDE 42, formations, événements | Arthinez">
 <meta name="twitter:description" content="Trésorier et responsable communication du BDE de 42 Antananarivo, organisation d&#x27;événements et formations numériques pour Parklife et Grandir Dignement Madagascar.">
 <meta name="twitter:image" content="https://arthinez.netlify.app/assets/img/portrait-og.jpg">
@@ -115,6 +114,7 @@
     "mg"
    ],
    "knowsAbout": [
+    "APISIX",
     "Algorithms",
     "C",
     "C++",
@@ -124,6 +124,8 @@
     "Fastify",
     "HTML",
     "HTTP / sockets",
+    "HashiCorp Vault",
+    "Helm",
     "JavaScript",
     "Keycloak",
     "Linux / Unix",
@@ -132,10 +134,11 @@
     "Node.js",
     "PostgreSQL",
     "Prisma ORM",
+    "Terraform",
     "TypeScript"
    ],
    "award": [
-    "4th place — 42 Antananarivo internal hackathon",
+    "4th place — 42 Antananarivo internal hackathon (June 27, 2024)",
     "Homer Simpson Award — Stupid Hackathon (best pitch)"
    ],
    "hasCredential": {
@@ -188,95 +191,6 @@
      "item": "https://arthinez.netlify.app/engagements/"
     }
    ]
-  },
-  {
-   "@type": "Event",
-   "@id": "https://arthinez.netlify.app/engagements/#beyond-the-game",
-   "name": "Beyond the Game",
-   "description": "Journée gaming organisée par le BDE : tournois Tekken 8 et FC25, présentation de jeux créés par des étudiants de 42 et free play.",
-   "eventStatus": "https://schema.org/EventScheduled",
-   "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-   "location": {
-    "@type": "Place",
-    "name": "42 Antananarivo, Galaxy Andraharo",
-    "address": {
-     "@type": "PostalAddress",
-     "addressCountry": "MG",
-     "addressLocality": "Antananarivo"
-    }
-   },
-   "startDate": "2025-11-22",
-   "organizer": {
-    "@type": "Organization",
-    "name": "Bureau des Étudiants — 42 Antananarivo",
-    "@id": "https://arthinez.netlify.app/#org-bde-42-antananarivo"
-   },
-   "sponsor": [
-    {
-     "@type": "Organization",
-     "name": "Mass'in"
-    },
-    {
-     "@type": "Organization",
-     "name": "Malagasy Federation of Esports"
-    },
-    {
-     "@type": "Organization",
-     "name": "Yas Madagascar"
-    },
-    {
-     "@type": "Organization",
-     "name": "SOKA"
-    }
-   ],
-   "image": "https://arthinez.netlify.app/assets/img/beyond-the-game-affiche-480.webp"
-  },
-  {
-   "@type": "Event",
-   "@id": "https://arthinez.netlify.app/engagements/#bcode-mada",
-   "name": "BCode Mada",
-   "description": "Tournoi de programmation organisé avec AlgoMada, accueilli par 42 Antananarivo avec le soutien officiel de Yas.",
-   "eventStatus": "https://schema.org/EventScheduled",
-   "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-   "location": {
-    "@type": "Place",
-    "name": "42 Antananarivo",
-    "address": {
-     "@type": "PostalAddress",
-     "addressCountry": "MG",
-     "addressLocality": "Antananarivo"
-    }
-   },
-   "startDate": "2026-06-20",
-   "organizer": {
-    "@type": "Organization",
-    "name": "Bureau des Étudiants — 42 Antananarivo",
-    "@id": "https://arthinez.netlify.app/#org-bde-42-antananarivo"
-   },
-   "image": "https://arthinez.netlify.app/assets/img/bcode-mada-800.webp"
-  },
-  {
-   "@type": "Event",
-   "@id": "https://arthinez.netlify.app/engagements/#trail-kvaa-2025",
-   "name": "Trail KVAA 2025",
-   "description": "Participation au trail avec l'équipe du BDE 404.42 et aide à l'organisation : une expérience humaine faite de rencontres, de sourires et de convivialité.",
-   "eventStatus": "https://schema.org/EventScheduled",
-   "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-   "location": {
-    "@type": "Place",
-    "name": "Station forestière d'Angavokely",
-    "address": {
-     "@type": "PostalAddress",
-     "addressCountry": "MG"
-    }
-   },
-   "startDate": "2025",
-   "organizer": {
-    "@type": "Organization",
-    "name": "Bureau des Étudiants — 42 Antananarivo",
-    "@id": "https://arthinez.netlify.app/#org-bde-42-antananarivo"
-   },
-   "image": "https://arthinez.netlify.app/assets/img/trail-kvaa-2025-480.webp"
   }
  ]
 }
@@ -322,7 +236,7 @@
     <div class="xp-list"><article class="xp-card reveal-item" id="parklife"><div class="xp-card__media"><img class="xp-card__img" src="/assets/img/formation-parklife-480.webp" srcset="/assets/img/formation-parklife-480.webp 480w" sizes="(min-width: 960px) 380px, 100vw" width="480" height="638" alt="Participants de la formation Parklife sur les postes informatiques de 42 Antananarivo" loading="lazy" decoding="async" style="object-position:50% 55%"></div><div class="xp-card__body"><div class="xp-card__meta"><span class="badge">Formation</span><span class="xp-card__when">2 sessions · via 42 Antananarivo</span></div><h3 class="xp-card__org">Parklife</h3><ol class="roles"><li class="role"><div class="role__head"><h4 class="role__title">Formateur — initiation à l&#x27;informatique</h4><span class="role__date"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-calendar"></use></svg>nov. 2024 – déc. 2024 · 2 mois</span></div><p>Formation d&#x27;initiation à l&#x27;informatique pour le personnel de Parklife : les bases essentielles pour mieux maîtriser les outils numériques au quotidien.</p></li><li class="role"><div class="role__head"><h4 class="role__title">Session d’approfondissement</h4><span class="role__date"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-calendar"></use></svg>mai 2025 – juil. 2025 · 3 mois</span></div><p>Deuxième session approfondissant les notions de la première formation, pour rendre les participants plus autonomes.</p></li></ol><p class="impact"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-users"></use></svg>130 collaborateurs formés</p><ul class="tags" aria-label="Technologies et compétences"><li>Pédagogie</li><li>Accessibilité numérique</li></ul></div></article><article class="xp-card reveal-item" id="grandir-dignement"><div class="xp-card__media"><img class="xp-card__img" src="/assets/img/formation-grandir-dignement-480.webp" srcset="/assets/img/formation-grandir-dignement-480.webp 480w" sizes="(min-width: 960px) 380px, 100vw" width="480" height="640" alt="Un jeune participant prend la parole au micro à 42 Antananarivo" loading="lazy" decoding="async" style="object-position:50% 30%"></div><div class="xp-card__body"><div class="xp-card__meta"><span class="badge">Formation</span><span class="xp-card__when">2 sessions · via 42 Antananarivo</span></div><h3 class="xp-card__org">Grandir Dignement Madagascar</h3><ol class="roles"><li class="role"><div class="role__head"><h4 class="role__title">Formateur — numérique et IA</h4><span class="role__date"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-calendar"></use></svg>déc. 2025 · 1 mois</span></div><p>Deux jours de formation pour initier des jeunes à l&#x27;informatique et à l&#x27;usage d&#x27;Internet, dans le cadre d&#x27;un projet à impact social.</p></li><li class="role"><div class="role__head"><h4 class="role__title">Session d’approfondissement</h4><span class="role__date"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-calendar"></use></svg>janv. 2026 · 1 mois</span></div><p>Deuxième formation : concepts clés de l&#x27;intelligence artificielle, techniques de prompting et bonnes pratiques éthiques, pour développer esprit critique et autonomie.</p></li></ol><p class="impact"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-users"></use></svg>Une quinzaine de jeunes accompagnés</p><ul class="tags" aria-label="Technologies et compétences"><li>Pédagogie</li><li>IA &amp; prompting</li></ul></div></article></div>
     <p class="callout reveal-item"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-award"></use></svg><span><strong>Certification « Concevoir et animer des formations »</strong> — AXIAN University, Juillet 2024</span></p>
   </div>
-</section><section class="cta-band"><div class="container cta-band__inner"><div><h2 class="cta-band__title">Un projet, un stage ou une collaboration ?</h2><p>Je suis joignable par e-mail ou sur LinkedIn.</p></div><a class="btn btn--primary" href="/contact/">Me contacter<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-right"></use></svg></a></div></section>
+</section><section class="cta-band"><div class="container cta-band__inner"><div><h2 class="cta-band__title">Envie d’échanger ?</h2><p>Je suis en poste chez Hango et pas en recherche active pour le moment, mais je reste joignable par e-mail ou sur LinkedIn.</p></div><a class="btn btn--primary" href="/contact/">Me contacter<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-right"></use></svg></a></div></section>
 </main>
 <footer class="site-footer">
   <div class="container site-footer__grid">
